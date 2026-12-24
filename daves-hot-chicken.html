@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="A retrospective on Roark’s investment in Dave’s Hot Chicken: franchise economics, operator returns and the difference between a development pipeline and durable growth." data-zh-content="回看 Roark 投资 Dave’s Hot Chicken：加盟经济模型、运营商回报，以及签约门店储备与可持续增长的区别。">
+    <title data-zh="Roark 与 Dave’s：买下排队现象背后的体系 — LiNomics">Roark × Dave’s: The System Behind the Queue — LiNomics</title>
+    <link rel="icon" href="favicon.ico?v=1" sizes="32x32">
+    <link rel="icon" href="icon.svg?v=1" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600&amp;family=Marcellus+SC&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap" media="print" onload="this.media='all';requestAnimationFrame(()=>requestAnimationFrame(()=>document.fonts.ready.then(()=>dispatchEvent(new Event('resize')))))">
+    <link rel="stylesheet" href="styles.css?v=5">
+    <link rel="stylesheet" href="editions.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="river.css?v=5">
+    <link rel="stylesheet" href="mark.css?v=8">
+  </head>
+  <body>
+    <script src="edition-loader.js?v=3"></script>
+    <a class="skip-link" href="#article" data-zh="跳转至正文">Skip to article</a>
+    <div class="mobile-nav" id="mobile-nav" data-open="false" aria-label="Mobile navigation" data-zh-label="移动端导航">
+      <button type="button" id="close-menu" data-zh="关闭">Close</button>
+      <a href="index.html" data-zh="首页">Home</a>
+      <a href="index.html#author" data-zh="关于我">About</a>
+      <a href="blogs.html" data-zh="博客">Blogs</a>
+    </div>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="index.html" aria-label="LiNomics homepage" data-zh-label="LiNomics 首页">
+          <span class="brand-title">LiNomics</span>
+          <span class="brand-subtitle" data-zh="关于公司、资本与市场的思考">Company, Capital &amp; Market Blogs</span>
+        </a>
+        <div class="header-tools">
+          <nav class="primary-nav" aria-label="Primary navigation" data-zh-label="主导航">
+            <a href="index.html" data-zh="首页">Home</a>
+            <a href="index.html#author" data-zh="关于我">About</a>
+            <a href="blogs.html" data-zh="博客">Blogs</a>
+          </nav>
+          <button class="menu-button" type="button" id="open-menu" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" data-zh-label="打开菜单"><span></span><span></span><span></span></button>
+          <button class="language-toggle" type="button" id="language-toggle" aria-label="Switch to Chinese" aria-pressed="false" lang="zh-CN">中文</button>
+        </div>
+      </header>
+      <hr class="section-line">
+      <main class="article-shell" id="article">
+        <article>
+          <header class="article-header">
+            <div class="article-topline"><span class="article-label" data-zh="私募股权 / 餐饮加盟">Private equity / Restaurant franchising</span><time class="article-date" datetime="2026-10-24" data-zh="发布于 2026 年 10 月 24 日">Published 24 October 2026</time></div>
+            <p class="article-kicker" data-zh="交易回看 · 2026 年观察">Deal retrospective · A 2026 perspective</p>
+            <h1 class="article-title" data-zh="Roark 与 Dave’s：买下排队现象背后的体系。">Roark × Dave’s: the system behind the queue.</h1>
+            <p class="article-deck" data-zh="热门炸鸡可以吸引顾客。真正值得私募股权投资者下注的，是一套能够扩张、同时让加盟商持续赚钱的体系。">A popular chicken sandwich attracts customers. The private-equity opportunity is a system that can expand while keeping its restaurant operators willing to reinvest.</p>
+          </header>
+          <figure class="article-cover" data-cover="daves"><img src="assets/daves-hot-chicken.webp" alt="Dave’s Hot Chicken restaurant, photographed for the company’s official locations page" data-zh-alt="Dave’s Hot Chicken 官方门店页面中的餐厅照片" fetchpriority="high"><figcaption class="article-caption"><span data-zh="图片：Dave’s Hot Chicken 官方门店页面。">Image: Dave’s Hot Chicken official locations page.</span> <a href="https://www.daveshotchicken.com/locations" target="_blank" rel="noopener noreferrer" data-zh="图片来源">Image source</a></figcaption></figure>
+          <div class="article-body">
+            <p class="article-context" data-zh="本文发布于 2026 年 10 月，回看的是 2025 年 6 月 2 日公布的 Roark 投资，并结合公司 2026 年 10 月的更新分析其加盟模式。文章日期与交易日期并不相同。">Published in October 2026, this article revisits the Roark investment announced on 2 June 2025 and considers an October 2026 company update. The publication date is separate from the transaction date.</p>
+            <aside class="article-summary" aria-labelledby="daves-thesis">
+              <h2 id="daves-thesis" data-zh="我的判断">My thesis</h2>
+              <p data-zh="我看好这类交易的前提，是品牌商与加盟商的回报能够一起增长。门店越开越多，可以放大品牌价值；但如果扩张损害单店回报，品牌商眼前更好看的收入，可能只是把问题推迟。">I find the investment case convincing only if franchisor and franchisee returns improve together. More restaurants can strengthen a brand; expansion that weakens operator returns can merely postpone the cost of growth.</p>
+            </aside>
+            <dl class="article-facts">
+              <div><dt data-zh="交易时间">Transaction announced</dt><dd><span class="fact-figure" data-zh="2025 年 6 月 2 日">2 June 2025</span> <a href="#source-1" aria-label="Source 1" data-zh-label="资料来源 1">[1]</a></dd></div>
+              <div><dt data-zh="加盟商筛选">Operator requirement</dt><dd><span data-zh="已运营至少 5 家快餐或休闲快餐加盟店">Already operates 5+ QSR or fast-casual franchises</span> <a href="#source-2" aria-label="Source 2" data-zh-label="资料来源 2">[2]</a></dd></div>
+              <div><dt data-zh="2026 年 10 月更新">October 2026 update</dt><dd><span data-zh="已售出超过 1,500 家加盟店的开发权；并非已开业门店数">Rights sold for 1,500+ locations; not an open-store count</span> <a href="#source-3" aria-label="Source 3" data-zh-label="资料来源 3">[3]</a></dd></div>
+            </dl>
+
+            <p data-zh="我对这笔交易最感兴趣的，是消费者与投资者看见的，可能是两门不同的生意。顾客买的是一份炸鸡；投资者需要判断的是，一套品牌、运营标准与加盟合同，能否在更多市场里持续创造现金流。一家餐厅门前的队伍可以证明需求，却还不能证明接下来的百家门店也能取得可观回报。">What interests me about this transaction is the gap between the business a customer sees and the business an investor underwrites. A customer buys chicken. An investor has to decide whether the combination of brand, operating standards and franchise contracts can generate durable cash flow across many more markets. A queue outside one restaurant is encouraging evidence of demand. It is not yet evidence that the next hundred restaurants will earn attractive returns.</p>
+
+            <h2 data-zh="首先，要弄清楚买到的是什么。">First, define what is being bought.</h2>
+            <p data-zh="加盟体系的总销售额，不等于品牌公司的收入。加盟店顾客付出的餐费，首先进入运营商的损益表。品牌商通常取得合同约定的特许权使用费与其他费用；直营网点则有不同的收入和成本结构。将全体系销售额直接拿来计算交易估值倍数，会把加盟商与品牌商两层不同的经济利益混为一谈。更值得问的是：在支付维护网络健康所需的支持成本后，品牌商还能留下多少经常性现金流。">Systemwide restaurant sales are not the same as the brand company’s revenue. Money spent at a franchised restaurant first belongs in its operator’s income statement. The franchisor generally receives contractual royalties and other fees; company-operated restaurants have a different revenue and cost structure. Comparing a transaction valuation directly with systemwide sales can therefore mix two different economic claims. The more useful question is how much recurring cash the brand retains after providing the support that keeps its network healthy.</p>
+            <p><span data-zh="公开的交易公告没有披露足以建立完整收购模型的财务与融资信息。因此，我不会把某个传闻估值当成精确回报测算的基础。我的分析对象，是交易背后的经营逻辑，以及哪些证据才能让这套逻辑成立。">The public transaction announcement does not provide the financial and financing detail needed for a complete acquisition model. I would not turn a reported headline price into a precise return estimate. The question I can examine is the operating logic of the investment and the evidence required to make that logic credible.</span> <a href="#source-1" aria-label="Source 1" data-zh-label="资料来源 1">[1]</a></p>
+
+            <h2 data-zh="轻资产，不等于不需要资本。">Capital-light does not mean capital-free.</h2>
+            <p><span data-zh="加盟模式能减少品牌商直接承担的开店资本支出，却不会让租金、设备、装修和流动资金消失。这些投入主要由加盟商承担。Dave’s 官方加盟页面要求申请人拥有至少 250 万美元流动资产、500 万美元净资产，并已运营至少五家同类加盟餐厅。我把这种筛选理解为：品牌需要的不只是资金，更需要能将开店计划落地的成熟运营能力。">Franchising can reduce the brand owner’s direct funding of new restaurants. It does not make leases, equipment, construction or working capital disappear; much of that investment sits with franchisees. Dave’s official recruitment page requires applicants to have at least $2.5 million in liquid assets, $5 million in net worth and an existing portfolio of five or more qualifying restaurants. I read that screening as a search for execution capacity as much as capital.</span> <a href="#source-2" aria-label="Source 2" data-zh-label="资料来源 2">[2]</a></p>
+            <p data-zh="这也意味着，投资人必须把加盟商的资本成本放回模型里。如果借款更贵、装修成本上升，或新店销售低于预期，加盟商可能延迟开店。品牌商即使没有承担那笔门店债务，也仍会通过运营商能否、是否愿意再开一家店而感受到压力。资产负债表的边界，并不会消除这种经济依赖。">That means an investor still has to model the operator’s cost of capital. More expensive borrowing, construction overruns or weaker opening sales can delay development. Even when the franchisor does not carry a restaurant’s debt, it remains exposed to that debt through the operator’s willingness and ability to open another site. The balance sheet boundary does not eliminate the economic dependency.</p>
+
+            <h2 data-zh="私募资本真正可能增加什么。">What private equity might actually add.</h2>
+            <p data-zh="在我看来，有价值的持有期运营，应该让整套体系更容易稳定复制：更好的选址纪律、更清晰的区域规划、更可靠的培训与供应体系，以及对加盟商表现更及时的监测。采购规模可以提高议价能力，但前提是节省不会以产品质量下降为代价。更强的后台能力，只有在顾客愿意复购、运营商愿意继续投资时，才会转化为投资回报。">In my view, useful ownership would make the system easier to repeat reliably: stronger site selection, clearer territory planning, better training and supply arrangements, and earlier visibility into operator performance. Purchasing scale can help, but savings are valuable only if product quality holds. Better infrastructure becomes an investment return when guests keep returning and operators want to reinvest. It is the link between those outcomes, rather than a collection of corporate initiatives, that I would underwrite.</p>
+
+            <h2 data-zh="开发权储备，不是已经实现的盈利。">A development pipeline is not earnings.</h2>
+            <p><span data-zh="公司在 2026 年 10 月表示，已售出超过 1,500 家加盟店的开发权。这是潜在扩张空间，而不是 1,500 家正在营业、持续贡献现金的门店。合同还要经历选址、许可、融资、施工与运营爬坡，才可能变成稳定的特许权使用费。把这些阶段都压缩为一个门店数字，容易高估增长的确定性。">The company said in October 2026 that it had sold rights for more than 1,500 franchise locations. That is potential expansion, not 1,500 operating restaurants producing cash today. Agreements must become sites, permits, financing, completed construction and mature trading before they become a dependable royalty base. Compressing those stages into one location number exaggerates the certainty of growth.</span> <a href="#source-3" aria-label="Source 3" data-zh-label="资料来源 3">[3]</a></p>
+            <p data-zh="我会按开业年份追踪门店，而不是只看总数：新店成熟后销量是否保持？同一区域加密后，旧店有没有被分流？加盟商完成第一批开发任务后，是否主动再投下一批？这些问题，比社交平台上的关注数更接近品牌护城河的实质。快速开店，可能在一段时间内掩盖成熟店经济模型的恶化。">I would track opening cohorts rather than just the total: do sales hold once novelty fades, does denser coverage divert sales from existing operators, and do franchisees voluntarily fund a second round of development? Those questions get closer to the durability of the brand than social reach alone. Rapid openings can conceal weakening mature-store economics for a while.</p>
+
+            <h2 data-zh="什么会让我改变判断。">What would change my view.</h2>
+            <p data-zh="反方观点很直接：热度可能是真实需求的有效信号，成熟的多店运营商也可能比单店创业者更快、更稳地复制模式。我认可这个可能性。因此，我不把快速扩张本身当成风险，也不把私募股权所有权本身当成价值。两者都应由开业热潮退去之后的真实经营回报来检验。">The strongest counterargument is straightforward: enthusiasm may reflect genuine demand, and experienced multi-unit operators may replicate the concept both faster and more reliably than first-time owners. I accept that possibility. Fast expansion is not automatically reckless, and private-equity ownership is not automatically value creation. Both need to be judged by the economics that emerge after the opening excitement.</p>
+            <p data-zh="如果成熟店的交易量稳定、加盟商扣除维持性投入后的现金回报改善，且新增开发并不依赖不断放松筛选标准，我会更积极。反过来，如果增长主要来自提价、新店分流加剧、开发承诺反复延期，或运营商不愿追加投资，我会下调对增长质量的判断。私营公司的披露未必足以立即回答这些问题；没有数据时，判断就应该保留边界。">I would become more constructive with stable mature-store transactions, improving operator cash returns after maintenance spending, and expansion that does not require looser operator selection. I would become more cautious if growth depended mainly on price increases, cannibalisation worsened, development commitments slipped repeatedly, or existing owners stopped reinvesting. Private-company disclosure may not answer these questions immediately. Where the data are unavailable, confidence should remain limited rather than being filled in with an attractive story.</p>
+            <p class="article-takeaway" data-zh="我的结论：Roark 投资逻辑的核心，是能否把品牌热度转化为可重复的加盟商回报。餐厅能否持续排队固然重要，运营商是否愿意再开下一家，更接近这笔交易的价值所在。">My conclusion: the investment works if brand enthusiasm becomes repeatable franchisee returns. The queue matters. Whether the operator wants to build the next restaurant matters more.</p>
+
+            <section class="source-list" aria-labelledby="sources-heading">
+              <h2 id="sources-heading" data-zh="资料来源">Sources</h2>
+              <ul>
+                <li id="source-1"><a href="https://www.globenewswire.com/news-release/2025/6/2/3092237/0/en/Dave-s-Hot-Chicken-Entering-Next-Phase-of-Growth-Innovation-with-Roark.html" target="_blank" rel="noopener noreferrer" data-zh="01 · Dave’s Hot Chicken 官方投资公告，2025 年 6 月 2 日">01 · Dave’s Hot Chicken investment announcement, 2 June 2025</a></li>
+                <li id="source-2"><a href="https://store.daveshotchicken.com/dhcfranchising/" target="_blank" rel="noopener noreferrer" data-zh="02 · Dave’s Hot Chicken 官方加盟要求，查阅于 2026 年 10 月 24 日">02 · Dave’s Hot Chicken official franchise requirements, accessed 24 October 2026</a></li>
+                <li id="source-3"><a href="https://www.globenewswire.com/news-release/2026/10/07/3376465/0/en/dave-s-hot-chicken-gives-everyone-a-free-slider-on-dave-s-day-october-13-marks-the-fourth-annual-giveaway.html" target="_blank" rel="noopener noreferrer" data-zh="03 · Dave’s Hot Chicken 官方品牌及开发更新，2026 年 10 月 7 日">03 · Dave’s Hot Chicken company and development update, 7 October 2026</a></li>
+              </ul>
+            </section>
+            <nav class="article-nav" aria-label="Article navigation" data-zh-label="文章导航"><a href="blogs.html" data-zh="← 全部博客">← All blogs</a><a href="index.html#author" data-zh="认识作者 ↗">Meet the author ↗</a></nav>
+          </div>
+        </article>
+        <a class="onward" href="circle-stablecoin.html">
+          <span class="onward-label" data-zh="下一篇">Next</span>
+          <span class="onward-title" data-zh="稳定币卖的是数字美元，还是美元的利息？">Circle: digital dollars, real distribution costs.</span>
+          <span class="onward-view" style="view-transition-name:cover-circle"><img src="assets/circle-a.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></span>
+        </a>
+      </main>
+      <footer class="site-footer">
+        <div><span class="footer-label">LiNomics</span><p class="footer-note" data-zh="独立分析，不构成投资建议。">Independent analysis. Not investment advice.</p></div>
+        <div class="footer-right"><span class="footer-label" data-zh="© 2026 / 李威然">© 2026 / Weiran Li</span></div>
+      </footer>
+    </div>
+    <script src="day.js?v=4"></script>
+    <script src="mark.js?v=7"></script>
+    <script src="script.js?v=3"></script>
+  </body>
+</html>

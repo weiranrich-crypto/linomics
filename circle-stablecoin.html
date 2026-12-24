@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Circle and the economics behind USDC: why circulation, payment volume and the profit retained by the issuer are three different things." data-zh-content="从 Circle 看 USDC 的商业模式：流通余额、支付交易量，以及发行方最终留下的利润，是三件不同的事。">
+    <title data-zh="稳定币卖的是数字美元，还是美元的利息？ — LiNomics">Circle: Digital Dollars, Real Distribution Costs — LiNomics</title>
+    <link rel="icon" href="favicon.ico?v=1" sizes="32x32">
+    <link rel="icon" href="icon.svg?v=1" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600&amp;family=Marcellus+SC&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap" media="print" onload="this.media='all';requestAnimationFrame(()=>requestAnimationFrame(()=>document.fonts.ready.then(()=>dispatchEvent(new Event('resize')))))">
+    <link rel="stylesheet" href="styles.css?v=5">
+    <link rel="stylesheet" href="editions.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="river.css?v=5">
+    <link rel="stylesheet" href="mark.css?v=8">
+  </head>
+  <body>
+    <script src="edition-loader.js?v=3"></script>
+    <a class="skip-link" href="#article" data-zh="跳转至正文">Skip to article</a>
+    <div class="mobile-nav" id="mobile-nav" data-open="false" aria-label="Mobile navigation" data-zh-label="移动端导航">
+      <button type="button" id="close-menu" data-zh="关闭">Close</button>
+      <a href="index.html" data-zh="首页">Home</a>
+      <a href="index.html#author" data-zh="关于我">About</a>
+      <a href="blogs.html" data-zh="博客">Blogs</a>
+    </div>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="index.html" aria-label="LiNomics homepage" data-zh-label="LiNomics 首页">
+          <span class="brand-title">LiNomics</span>
+          <span class="brand-subtitle" data-zh="关于公司、资本与市场的思考">Company, Capital &amp; Market Blogs</span>
+        </a>
+        <div class="header-tools">
+          <nav class="primary-nav" aria-label="Primary navigation" data-zh-label="主导航">
+            <a href="index.html" data-zh="首页">Home</a>
+            <a href="index.html#author" data-zh="关于我">About</a>
+            <a href="blogs.html" data-zh="博客">Blogs</a>
+          </nav>
+          <button class="menu-button" type="button" id="open-menu" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" data-zh-label="打开菜单"><span></span><span></span><span></span></button>
+          <button class="language-toggle" type="button" id="language-toggle" aria-label="Switch to Chinese" aria-pressed="false" lang="zh-CN">中文</button>
+        </div>
+      </header>
+      <hr class="section-line">
+      <main class="article-shell" id="article">
+        <article>
+          <header class="article-header">
+            <div class="article-topline"><span class="article-label" data-zh="公司研究 / 数字金融">Company research / Digital finance</span><time class="article-date" datetime="2026-10-24" data-zh="2026 年 10 月 24 日">24 October 2026</time></div>
+            <h1 class="article-title" data-zh="稳定币卖的是数字美元，还是美元的利息？">Circle: digital dollars, real distribution costs.</h1>
+            <p class="article-deck" data-zh="全球都能使用一种数字美元，不代表发行它的公司能留下全球的利润。我更关心：谁掌握用户，谁拿走收益？">A dollar that travels everywhere does not give its issuer a claim on everyone’s profit. My question is who owns the customer—and who keeps the economics.</p>
+          </header>
+<figure class="article-cover" data-cover="circle"><img src="assets/circle-a.webp" alt="Close-up of the engraved portrait and paper texture on overlapping U.S. hundred-dollar banknotes." data-zh-alt="交叠的美元百元纸钞，呈现人像雕版与纸张纹理的微距细节。" style="object-position:50% 50%"><figcaption class="article-caption"><span data-zh="美元纸钞的雕版细节。作为数字美元经济性的视觉意象，并非 Circle 储备资产照片。摄影：engin akyurt / Unsplash。 展示时裁切及调色。">The physical dollar, in detail. An illustrative image for digital-dollar economics, not a photograph of Circle's reserves. Photo: engin akyurt / Unsplash. Cropped and colour-adjusted for display.</span> <a href="https://unsplash.com/photos/a-close-up-of-a-bunch-of-money-CTsI2OuMYaM" target="_blank" rel="noopener noreferrer">Photo source</a> · <a href="https://unsplash.com/license" target="_blank" rel="noopener noreferrer">Unsplash License ↗</a></figcaption></figure>
+          <div class="article-body">
+            <p class="article-context" data-zh="李威然 · 分析时点：2026 年 10 月 24 日。只使用截至该日公开的资料；日期标记分析时点，不声称文章曾在该日发布。">Weiran Li · Analysis as of 24 October 2026, using information public by that date. This date identifies the analytical cut-off, not a claim of contemporaneous publication.</p>
+            <aside class="article-summary">
+              <h2 data-zh="我的核心判断">My central view</h2>
+              <p data-zh="稳定币可以是一项重要的技术创新，但技术被广泛采用，与发行方拥有强大的定价权，并不是一回事。我看 Circle，首先看数字美元产生的收益，在支付渠道、交易平台和发行方之间如何分配，而不是先被交易量说服。">Stablecoins can be important technology without giving their issuer exceptional pricing power. I would start with how the economics are divided between issuer, exchanges and payment interfaces—not with the largest transaction-volume headline.</p>
+            </aside>
+            <dl class="article-facts">
+              <div><dt data-zh="2026 二季度末 USDC 流通量">Q2 2026 ending USDC circulation</dt><dd><span class="fact-figure" data-zh="733 亿美元">$73.3bn</span> <a href="#source-1" aria-label="Source 1">[1]</a></dd></div>
+              <div><dt data-zh="二季度总收入及储备收益">Q2 total revenue and reserve income</dt><dd><span class="fact-figure" data-zh="7.01 亿美元">$701m</span> <a href="#source-1" aria-label="Source 1">[1]</a></dd></div>
+              <div><dt data-zh="二季度分销、交易及其他成本">Q2 distribution, transaction and other costs</dt><dd><span class="fact-figure" data-zh="4.12 亿美元">$412m</span> <a href="#source-1" aria-label="Source 1">[1]</a></dd></div>
+            </dl>
+            <h2 data-zh="发行一美元，不等于赚到一美元。">A dollar issued is not a dollar earned.</h2>
+            <p><span data-zh="Circle 的年报将收到的稳定币发行资金列为持有人存款负债。储备支持持有人的权利，不是股东可以任意支出的现金。其储备收益主要由一定时期内的流通余额与储备回报率驱动。">Circle records funds received from stablecoin issuance as deposits from stablecoin holders, a liability. Reserves support holders’ claims; they are not cash shareholders can freely spend. Reserve income depends principally on circulation over time and the reserve return rate.</span> <a href="#source-2" aria-label="Source 2">[2]</a></p>
+            <p data-zh="因此，我会分开看三件事：有多少美元留在体系里；这些美元产生多少收益；支付合作方、人员、技术、合规与税费之后，公司还能留下多少。期末余额是一张时点照片，季度收入是一段时期的流量。拿两者直接相除，既不是利润率，也不能在没有调整的情况下当成年化收益率。">I therefore separate three questions: how many dollars remain in the system, how much income those dollars generate, and how much survives partner payments, people, technology, compliance and taxes. A period-end balance is a snapshot; quarterly revenue is a flow. Dividing one by the other gives neither a profit margin nor, without adjustment, an annual yield.</p>
+            <h2 data-zh="渠道不是附属品，它也在争夺收益。">Distribution is an economic claim.</h2>
+            <p><span data-zh="2026 年二季度，总收入及储备收益为 7.01 亿美元，分销、交易及其他成本为 4.12 亿美元。两者相减约 2.89 亿美元，但这还没有扣除经营费用和税费，不能称为净利润。">In Q2 2026, $701 million of total revenue and reserve income faced $412 million of distribution, transaction and other costs. The approximately $289 million difference is before operating expenses and taxes, not net profit.</span> <a href="#source-1" aria-label="Source 1">[1]</a></p>
+            <p><span data-zh="与 Coinbase 的分配机制并非简单的统一抽成：Circle 先保留发行方份额，之后的分配受到各平台余额、其他获批参与方以及生态体系剩余收益等因素影响。">The Coinbase arrangement is not a single universal take rate: after an issuer retention, allocations depend on platform balances, approved participants and income remaining across the wider ecosystem.</span> <a href="#source-2" aria-label="Source 2">[2]</a></p>
+            <p><span data-zh="9 月披露的新 Binance 协议，则约定按相关钱包基础设施内的 USDC 余额比例支付月度激励费，协议期五年。公开披露没有给出那个比例。">The September Binance arrangement specifies monthly incentives calculated as a percentage of relevant USDC wallet balances, over a five-year term. The filing does not disclose that percentage.</span> <a href="#source-3" aria-label="Source 3">[3]</a></p>
+            <p data-zh="我的理解是：新增一美元流通量的价值，取决于它从哪里来、留多久，以及需要支付多少激励。两个规模相同的增长渠道，可能产生完全不同的留存收益。合作方可以帮助建立网络，也可能凭借用户关系获得议价权。合作范围扩大，本身不能证明 Circle 对每一美元拥有了更强的控制力。">My interpretation: the value of another circulating dollar depends on its origin, duration and incentive cost. Two equally large growth channels can generate different retained economics. Partners can build the network while gaining bargaining power through their customer relationships. A wider partnership footprint does not, by itself, establish greater issuer control over each dollar.</p>
+            <blockquote class="article-pull" data-zh="数字美元可以到处流动；利润未必留在发行它的人手里。">The dollar can travel everywhere. The profit does not have to stay with its issuer.</blockquote>
+            <h2 data-zh="谁让用户愿意留下？">Who gives the customer a reason to stay?</h2>
+            <p data-zh="我会用一个反事实检验定价权：如果一家钱包能够换用另一种合规数字美元，而用户几乎感觉不到区别，那么技术集成未必足以让发行方提高收费。相反，如果替换意味着资金管理流程中断、流动性下降，或者对手方不再接受，那才可能形成更持久的转换成本。这是检验壁垒的方法，不是断言目前的渠道可以无成本替换 USDC。">I would test pricing power with a counterfactual. If a wallet could replace one compliant digital dollar with another and its users barely noticed, technical integration alone might not let the issuer charge more. If replacement instead disrupted treasury workflows, reduced liquidity or lost counterparty acceptance, the switching cost could be more durable. That is a test for a moat, not a claim that distributors can currently replace USDC without friction.</p>
+            <p data-zh="我尤其感兴趣的是一种不那么显眼的成功：用户可能根本不用关心底层是不是稳定币。产品变得无感，可以帮助普及，但也可能让掌握客户界面的机构更重要。因此，我想知道的是：客户究竟主动选择了谁，以及在不牺牲需求的前提下，谁有能力调整价格。">The success I find most interesting could be invisible: customers may never need to know that a stablecoin sits underneath their payment. Hiding the machinery can help adoption while making the customer interface more important. I want to know which provider customers actively choose, and which participant can change its price without losing that demand.</p>
+            <h2 data-zh="降息是一道压力测试，不是我的预测。">A rate cut is a stress test, not my forecast.</h2>
+            <p data-zh="我会先做一个刻意简化的情景：假设平均储备为 100 亿美元，整整一年不变，实际储备收益率下降 100 个基点，那么年化毛储备收益减少约 1 亿美元。这不是 Circle 的盈利预测，也没有拿期末流通量冒充平均储备。它只是把对利率的敏感性单独展示出来。">Consider a deliberately simple scenario: hold average reserves at a hypothetical $10 billion for a full year and reduce the realised reserve yield by 100 basis points. Annual gross reserve income falls by approximately $100 million. This is not a Circle earnings forecast, and it does not substitute period-end circulation for average reserves. It isolates one sensitivity.</p>
+            <p data-zh="真正的盈利变化还取决于储备如何重新定价、平均余额、渠道组合，以及分销费用能否同步调整。按收益分成的合同，与按余额计费的合同，受利率变化的影响可能不同。因此，我不会把那 1 亿美元直接当作税后利润减少，也不会默认更低利率一定会带来足够多的新余额来抵消。">The actual earnings change would depend on reserve repricing, average balances, channel mix and whether distribution expenses adjust alongside income. Revenue-sharing and balance-linked contracts can respond differently. I would neither carry that $100 million straight into after-tax profit nor assume lower rates automatically attract enough new balances to offset it.</p>
+            <h2 data-zh="钱转得更快，生意反而可能需要更少的钱。">Faster money can require less money.</h2>
+            <p><span data-zh="BIS 的 2026 年报提醒，稳定币活动仍主要与加密资产交易相关，跨境支付的全部成本还要考虑价差、手续费和出入金环节。这也是我不会把链上转账额直接称为消费者支付额的原因。">The BIS’s 2026 report notes that stablecoin use remains predominantly linked to crypto trading, while cross-border costs depend on fees, spreads and on/off-ramps. That is one reason I would not label onchain transfers consumer payments.</span> <a href="#source-4" aria-label="Source 4">[4]</a></p>
+            <p data-zh="还有一个更值得追问的矛盾：假如企业每天转移同样多的钱，但结算效率提高、资金周转加快，它需要预先留在系统里的余额可能更少。更多实际使用，未必按比例带来更多储备收益。这是我的经济机制推演，不是断言 USDC 的余额将下降。支付量、资金停留时间与收费能力，需要分别验证。">There is a more interesting tension: if a business transfers the same daily value with faster settlement and turnover, it may need less prefunded cash. More useful activity need not produce proportionately more reserve income. That is my economic thought experiment, not a claim that USDC balances will fall. Payment volume, balance duration and monetisation need separate tests.</p>
+            <p data-zh="如果 Circle 能对客户真正愿意付费的服务收费，例如更可靠的对账、资金管理或集成，那可能形成另一层商业价值。但我需要看到重复使用、实际收入和服务成本，而不只是合作名单。基础设施降低摩擦的价值，与上市公司最终能收取多少费用，也要分开讨论。">If Circle charges for services customers genuinely value—reconciliation, treasury workflows or integration—that could create another economic layer. I would want repeat usage, realised revenue and delivery costs, not simply partner announcements. The value of removing friction and the fee a listed company can ultimately collect are separate questions.</p>
+            <h2 data-zh="最强的反方，以及我会盯住的证据。">The strongest counterargument—and my test.</h2>
+            <p data-zh="最强的反方观点是，发行方的信任、流动性和集成网络，本身就可能形成难以复制的优势。分销费用不一定是价值流失，也可能是建立更大网络的合理代价。我认可这种可能。真正的分歧在于，这些投入最终能否增强留存收益，而不是让规模与补贴长期一起增长。">The strongest counterargument is that issuer trust, liquidity and integrations can create a difficult-to-replicate network. Distribution payments may be a rational cost of building it, rather than value leakage. I accept that possibility. The dispute is whether those investments eventually strengthen retained economics, rather than leave scale and incentives permanently growing together.</p>
+            <p class="article-takeaway" data-zh="我会观察：不同渠道的平均余额与留存收益是否改善；实际支付客户是否持续使用；非储备业务扣除直接成本后是否产生贡献；更低收益率环境下，费用能否相应调整。如果这些证据同时变强，我会更相信 Circle 正在从利息驱动的发行商变成有收费能力的金融网络。如果流通量增长仍需要同比例甚至更高的激励，我就会保留判断。未来感可以很强，收益分配却必须算清楚。">I would track average balances and retained economics by channel, recurring payment customers, non-reserve contribution after direct costs, and expense adjustment under lower yields. Better evidence across those measures would make me more confident that Circle is becoming a financial network with pricing power, not merely an issuer supported by interest income. If circulation instead requires proportionately greater incentives, I would remain cautious. The technology can feel futuristic. Who keeps the money still needs an old-fashioned answer.</p>
+            <section class="source-list" aria-labelledby="sources-heading">
+              <h2 id="sources-heading" data-zh="资料来源与口径">Sources &amp; method</h2>
+              <p data-zh="数字均以美元计；7.01 亿与 4.12 亿为公司披露的四舍五入数，差额同样为近似值。流通量为期末数，不是季度平均储备。利率情景完全是假设，不是指引、预测或估值。关于渠道议价权、周转效率及观察项的判断是我的分析，不构成投资建议。">Figures are in US dollars. The $701m and $412m disclosures are rounded, so their difference is approximate. Circulation is period-end, not average reserves. The rate scenario is hypothetical, not guidance, a forecast or a valuation. Channel bargaining power, turnover implications and monitoring tests are my analysis, not investment advice.</p>
+              <ul>
+                <li id="source-1"><a href="https://www.circle.com/pressroom/circle-reports-second-quarter-2026-results" target="_blank" rel="noopener noreferrer" data-zh="[1] Circle《2026 年第二季度业绩》，2026 年 8 月 5 日；财务摘要及经营结果。">[1] Circle, Second Quarter 2026 Results, 5 August 2026; financial highlights and operating results.</a></li>
+                <li id="source-2"><a href="https://www.sec.gov/Archives/edgar/data/1876042/000187604226000062/crcl-20251231.htm" target="_blank" rel="noopener noreferrer" data-zh="[2] Circle《2025 年 Form 10-K》，2026 年 3 月 9 日；储备收益、分销成本及稳定币持有人存款。">[2] Circle, 2025 Form 10-K, filed 9 March 2026; reserve income, distribution costs and deposits from stablecoin holders.</a></li>
+                <li id="source-3"><a href="https://www.sec.gov/Archives/edgar/data/1876042/000187604226000276/crcl-20260917.htm" target="_blank" rel="noopener noreferrer" data-zh="[3] Circle《Form 8-K》，2026 年 9 月 22 日提交；9 月 17 日达成的 Binance 商业安排，Item 8.01。">[3] Circle, Form 8-K, filed 22 September 2026; Binance commercial arrangement dated 17 September, Item 8.01.</a></li>
+                <li id="source-4"><a href="https://www.bis.org/publications/aer-2026/anchoring-trust-money" target="_blank" rel="noopener noreferrer" data-zh="[4] BIS《2026 年度经济报告》第三章：Anchoring trust in money；稳定币用途与跨境支付成本。">[4] BIS, Annual Economic Report 2026, Chapter III: Anchoring trust in money; stablecoin uses and cross-border payment costs.</a></li>
+              </ul>
+            </section>
+            <nav class="article-nav" aria-label="Article navigation" data-zh-label="文章导航"><a href="blogs.html" data-zh="← 返回全部博客">← All blogs</a><a href="#article" data-zh="返回顶部 ↑">Back to top ↑</a></nav>
+          </div>
+        </article>
+        <a class="onward" href="nvidia-ai-economics.html">
+          <span class="onward-label" data-zh="下一篇">Next</span>
+          <span class="onward-title" data-zh="NVIDIA：所有人都在买算力，最后谁把钱赚回来？">NVIDIA: everyone is buying compute. Who earns it back?</span>
+          <span class="onward-view" style="view-transition-name:cover-nvidia"><img src="assets/nvidia-a.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></span>
+        </a>
+      </main>
+      <footer class="site-footer">
+        <div><span class="footer-label">LiNomics</span><p class="footer-note" data-zh="独立分析，不构成投资建议。">Independent analysis. Not investment advice.</p></div>
+        <div class="footer-right"><span class="footer-label" data-zh="© 2026 / 李威然">© 2026 / Weiran Li</span></div>
+      </footer>
+    </div>
+    <script src="day.js?v=4"></script>
+    <script src="mark.js?v=7"></script>
+    <script src="script.js?v=3"></script>
+  </body>
+</html>

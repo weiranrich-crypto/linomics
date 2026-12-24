@@ -1,0 +1,87 @@
+/* The river edition. Loaded last; everything it changes is listed here.
+   1 water  3 full-bleed ribbons  4 legible small type
+   5 article figures and onward reading  6 continuity between pages */
+
+/* 1 — water */
+.hero-scene img { filter: saturate(.9); }
+.river-canvas { display: block; height: 100%; inset: 0; opacity: 0; position: absolute; transition: opacity 1200ms ease; width: 100%; }
+.hero-scene.is-flowing .river-canvas { opacity: 1; }
+.scene-caption, .about-credit { font-family: var(--mono); font-size: .66rem; letter-spacing: .04em; line-height: 1.5; text-transform: none; }
+.hero-scene .scene-caption { bottom: auto; left: 0; right: 0; padding: .8rem .9rem; top: 0; }
+
+#content { position: relative; }
+
+/* 3 — ribbons run off the page instead of stopping at an invisible wall */
+html, body { overflow-x: clip; }
+.home-hero { overflow: visible; }
+.section-marquee { margin-inline: calc(50% - 50vw); }
+
+/* A line clipped to nothing is never seen to arrive; leave a sliver to notice. */
+body[data-edition] .finish-line:not(.is-finished) { clip-path: inset(0 99% 0 0); }
+
+/* 4 — small type large enough to read; one menu per screen size */
+/* (the introduction keeps its own sizes) */
+.footer-label:not(.author-details *), .archive-meta, .archive-topic, .article-topline, .article-kicker,
+.source-list h2, .article-facts dt,
+.article-body .article-summary h2 { font-size: .7rem; letter-spacing: .035em; }
+.article-caption { font-size: .76rem; }
+.archive-visual::after { content: none; }
+.article-cover::before { content: none; }
+@media (min-width: 741px) { .menu-button { display: none; } }
+.about-art { position: relative; }
+.about-credit { bottom: 0; color: var(--paper); left: 0; margin: 0; padding: .8rem .9rem; position: absolute; }
+
+/* 5 — article figures: the number speaks, the qualifier explains */
+@media (min-width: 741px) {
+  .article-facts { row-gap: .5rem; }
+  .article-facts > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+  .article-facts dd { margin-top: 0; }
+}
+.article-facts dd { font-family: var(--serif); font-size: 1.02rem; letter-spacing: 0; line-height: 1.42; }
+.article-facts .fact-figure { display: block; font-family: var(--display); font-size: clamp(1.9rem, 3vw, 2.45rem); letter-spacing: -.045em; line-height: 1.05; margin-bottom: .35rem; white-space: nowrap; }
+.article-facts .fact-figure:last-of-type { display: inline-block; margin-bottom: 0; }
+html[lang="zh-CN"] .article-facts dd { font-family: var(--serif); font-size: 1rem; line-height: 1.6; }
+html[lang="zh-CN"] .article-facts .fact-figure { font-size: clamp(1.7rem, 2.6vw, 2.15rem); letter-spacing: -.02em; line-height: 1.25; }
+
+html[lang="zh-CN"] .article-body .article-summary h2 { font-size: .8rem; letter-spacing: .04em; line-height: 1.5; }
+
+.onward { border-top: 1px solid var(--line); color: inherit; display: block; margin-top: 5.5rem; padding-top: 1.1rem; text-decoration: none; }
+.onward-label { font-family: var(--mono); font-size: .7rem; letter-spacing: .035em; }
+.onward-title { display: block; font-family: var(--display); font-size: clamp(1.9rem, 3.7vw, 3.4rem); letter-spacing: -.045em; line-height: 1.04; margin: 1rem 0 1.9rem; max-width: 20em; text-transform: uppercase; text-wrap: balance; }
+.onward-view { aspect-ratio: 3.6; display: block; overflow: hidden; }
+.onward-view img { display: block; filter: saturate(.86) contrast(.97); height: 100%; object-fit: cover; transition: transform 1400ms cubic-bezier(.22,1,.36,1); width: 100%; }
+.onward:hover .onward-view img { transform: scale(1.03); }
+html[lang="zh-CN"] .onward-title { letter-spacing: -.02em; line-height: 1.3; }
+.article-shell { padding-bottom: 4rem; }
+
+/* 6 — a cover keeps its place from one page to the next */
+@view-transition { navigation: auto; }
+.article-cover[data-cover="nvidia"] img { view-transition-name: cover-nvidia; }
+.article-cover[data-cover="popmart"] img { view-transition-name: cover-popmart; }
+.article-cover[data-cover="circle"] img { view-transition-name: cover-circle; }
+.article-cover[data-cover="prada"] img { view-transition-name: cover-prada; }
+.article-cover[data-cover="mixue"] img { view-transition-name: cover-mixue; }
+.article-cover[data-cover="daves"] img { view-transition-name: cover-daves; }
+::view-transition-group(*) { animation-duration: 720ms; animation-timing-function: cubic-bezier(.3,.7,.1,1); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 420ms; }
+::view-transition-old(*), ::view-transition-new(*) { height: 100%; object-fit: cover; width: 100%; }
+body[data-motion][data-continued] .motion-canvas { transition-duration: 450ms; }
+
+@media (max-width: 740px) {
+  .hero-scene .scene-caption { font-size: .6rem; left: 0; line-height: 1.4; padding: .5rem .55rem; right: 0; }
+  .hero-edge { justify-content: flex-end; }
+  .hero-edge .footer-label { font-size: .62rem; letter-spacing: .01em; }
+  .hero-edge span:last-child { display: none; }
+  .hero-action .pill-link { display: grid; padding-block: .5rem; place-items: center; }
+  .article-facts dt, .article-body .article-summary h2 { font-size: .68rem; }
+  .article-facts .fact-figure { font-size: 1.7rem; }
+  .onward { margin-top: 3.5rem; }
+  .onward-view { aspect-ratio: 2.2; }
+}
+/* Chinese breaks at punctuation, never inside a word. */
+html[lang="zh-CN"] :is(.onward-title, .archive-title, .article-title, .article-body h2) { overflow-wrap: anywhere; word-break: keep-all; }
+@media (min-width: 741px) { html[lang="zh-CN"] .hero-action p { max-width: 9.4em; } }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+}

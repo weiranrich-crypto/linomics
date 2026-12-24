@@ -1,0 +1,40 @@
+/* Full-page, non-interactive art layer; no flow dimensions are changed. */
+body[data-motion] { --ink-soft: #55585b; background: var(--paper); }
+body[data-motion]::before { opacity: .022; }
+body[data-motion] .site-shell { position: relative; z-index: 1; }
+body[data-motion] .motion-canvas {
+  background: var(--paper);
+  contain: strict;
+  display: block;
+  height: 100%;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: fixed;
+  transition: opacity 1600ms ease;
+  width: 100%;
+  z-index: 0;
+}
+body[data-motion][data-renderer="webgl"] .motion-canvas,
+body[data-motion][data-renderer="still"] .motion-canvas { opacity: 1; }
+body[data-motion] .hero-scene,
+body[data-motion] .author-portrait,
+body[data-motion] .about-art,
+body[data-motion] .archive-visual { outline: 1px solid rgba(247,246,237,.47); outline-offset: -1px; }
+body[data-motion] .section-line { background: rgba(37,53,81,.25); box-shadow: 0 1px 0 rgba(255,255,255,.25); }
+body[data-motion] .pill-link { box-shadow: inset 0 1px 0 rgba(255,255,255,.17), 0 5px 14px -11px rgba(25,34,47,.45); }
+body[data-motion] .article-summary { background: rgba(247,246,237,.32); }
+/* Crop emphasis only: the existing image frames and their dimensions stay put. */
+body[data-art="trade"] .hero-scene img { object-position: 33% 50%; }
+
+/* The supported degradation is visible and explicit, never a blank canvas. */
+body[data-motion][data-renderer="fallback"] {
+  background: radial-gradient(ellipse at 12% 20%,rgba(255,255,247,.72),transparent 53%), radial-gradient(ellipse at 90% 68%,rgba(88,109,125,.15),transparent 54%), var(--paper);
+  background-size: 140% 160%;
+  animation: motion-fallback 38s ease-in-out infinite alternate;
+}
+@keyframes motion-fallback { to { background-position: 100% 100%; } }
+body[data-motion][data-motion-paused="true"] { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) {
+  body[data-motion], body[data-motion] .motion-canvas { animation: none !important; transition: none !important; }
+}

@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="LiNomics is an independent blog about companies, capital and market shifts." data-zh-content="LiNomics 是一个分享公司分析、资本决策与市场事件思考的个人博客。">
+    <title data-zh="LiNomics — 公司、资本与市场">LiNomics — Company, Capital & Market Blogs</title>
+    <link rel="icon" href="favicon.ico?v=1" sizes="32x32">
+    <link rel="icon" href="icon.svg?v=1" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600&amp;family=Marcellus+SC&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap" media="print" onload="this.media='all';requestAnimationFrame(()=>requestAnimationFrame(()=>document.fonts.ready.then(()=>dispatchEvent(new Event('resize')))))">
+    <link rel="preload" as="script" href="materials/core.js?v=6">
+    <link rel="preload" as="script" href="materials/flight.js?v=30">
+    <link rel="stylesheet" href="styles.css?v=5">
+    <link rel="stylesheet" href="editions.css">
+    <link rel="stylesheet" href="about-title.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="river.css?v=5">
+    <link rel="stylesheet" href="works.css?v=10">
+    <link rel="stylesheet" href="honours.css?v=6">
+    <link rel="stylesheet" href="night.css?v=31">
+    <link rel="stylesheet" href="mark.css?v=8">
+    <link rel="stylesheet" href="close.css?v=7">
+  </head>
+  <body data-about-title="plain">
+    <script src="edition-loader.js?v=3"></script>
+    <a class="skip-link" href="#content" data-zh="跳至正文">Skip to content</a>
+    <div class="mobile-nav" id="mobile-nav" data-open="false" aria-label="Mobile navigation" data-zh-label="移动端导航">
+      <button type="button" id="close-menu" data-zh="关闭">Close</button>
+      <a href="index.html" data-zh="首页">Home</a>
+      <a href="#author" data-zh="关于我">About</a>
+      <a href="blogs.html" data-zh="博客">Blogs</a>
+    </div>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="index.html" aria-label="LiNomics homepage" data-zh-label="LiNomics 首页">
+          <span class="brand-title">LiNomics</span>
+          <span class="brand-subtitle" data-zh="关于公司、资本与市场的思考">Company, Capital &amp; Market Blogs</span>
+        </a>
+        <div class="header-tools">
+          <nav class="primary-nav" aria-label="Primary navigation" data-zh-label="主导航">
+            <a href="index.html" data-zh="首页">Home</a>
+            <a href="#author" data-zh="关于我">About</a>
+            <a href="blogs.html" data-zh="博客">Blogs</a>
+          </nav>
+          <button class="menu-button" type="button" id="open-menu" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" data-zh-label="打开菜单"><span></span><span></span><span></span></button>
+          <button class="language-toggle" type="button" id="language-toggle" aria-label="Switch to Chinese" aria-pressed="false" lang="zh-CN">中文</button>
+        </div>
+      </header>
+      <hr class="section-line">
+      <main id="content">
+        <section class="night" aria-labelledby="hero-heading">
+          <h1 class="sr-only" id="hero-heading" data-zh="LiNomics：关于公司、资本与市场的思考">LiNomics: company, capital and market blogs</h1>
+          <picture><source media="(max-aspect-ratio: 9/10)" srcset="assets/night-still-tall.webp?v=4"><img class="night-photo" src="assets/night-still.webp?v=6" alt="" loading="lazy" decoding="async"></picture>
+          <div class="night-words">
+            <p class="night-name" aria-hidden="true" data-zh="李威然">Weiran Li</p>
+            <p class="night-line" data-zh="我关心企业如何成长、价值由什么驱动，以及投资者如何作出决策。">I’m interested in how companies grow, what drives their value and how investors make decisions.</p>
+          </div>
+          <a class="night-sign" href="blogs.html" aria-label="Finance blog. Price moves. I write why." data-zh-label="金融博客。涨跌人人看，我写为什么。"><span class="sign-word" data-zh="金融博客">Finance Blog</span></a>
+          <a class="night-down" href="#author" aria-label="Scroll down to my introduction" data-zh-label="往下滑，看我的自我介绍">
+            <span class="down-word" aria-hidden="true"><i data-zh="往">Scroll</i><i data-zh="下">down,</i><i data-zh="是">meet</i><i data-zh="我">me</i></span>
+            <span class="down-line" aria-hidden="true"></span>
+          </a>
+        </section>
+        <div class="author-intro-motion" id="author" aria-hidden="true">
+          <div class="author-title-stage">
+            <span class="author-title-base" data-zh="关于我">About Me</span>
+            <span class="author-title-light" data-zh="关于我">About Me</span>
+          </div>
+          <div class="author-title-rule"></div>
+        </div>
+        <section class="author-section" id="author-content" aria-labelledby="author-heading">
+          <div class="author-panel">
+            <h2 class="author-heading" id="author-heading" data-zh="李威然">Weiran<br>Li</h2>
+            <p class="author-copy" data-zh="我叫李威然，目前是加州大学洛杉矶分校（UCLA）经济学专业的大二学生。我关心企业如何成长、价值由什么驱动，以及投资者如何作出决策。在投行、私募股权投资和美股科技行业研究的实习中，我参与过融资项目、企业筛选与估值，以及财报分析。我出生于新加坡，在上海长大，高中就读于洛杉矶。LiNomics 是我记录思考的地方：从感兴趣的公司和金融事件出发，梳理新闻背后的问题，逐渐形成自己的判断。">I’m Weiran Li, a sophomore studying Economics at UCLA. I’m interested in how companies grow, what drives their value and how investors make decisions. Through internships in investment banking, private equity and U.S. technology equity research, I’ve worked on financing projects, company screening and valuation, and earnings analysis. I was born in Singapore, grew up in Shanghai and attended high school in Los Angeles. LiNomics is where I explore the companies and financial events that catch my attention, work through the questions behind the headlines and develop my own perspective.</p>
+            <div class="author-details">
+              <div><span class="footer-label" data-zh="教育">Education</span><p data-zh="UCLA / 经济学 / 大二">UCLA / Economics / Sophomore</p></div>
+              <div><span class="footer-label" data-zh="实习经历">Experience</span><p data-zh="投资银行 · 私募股权投资 · 行业研究">Investment Banking · Private Equity · Equity Research</p></div>
+            </div>
+          </div>
+          <figure class="author-portrait">
+            <img src="assets/weiran-li-portrait.jpg" alt="Portrait of Weiran Li" data-zh-alt="李威然的个人照片" width="1070" height="1470" loading="lazy" decoding="async">
+            <figcaption data-zh="李威然 / UCLA">Weiran Li / UCLA</figcaption>
+          </figure>
+          <div class="honours" data-material="honours">
+            <div class="work-stage" aria-hidden="true"></div>
+            <ul aria-label="Honours" data-zh-label="奖项">
+              <li><b data-zh="沃顿全球高中生投资大赛">Wharton Global High School Investment Competition</b><span data-zh="一等奖">First Prize</span></li>
+              <li><b data-zh="美国高中数学建模竞赛 HiMCM">High School Mathematical Contest in Modeling</b><span data-zh="Meritorious，前 8%">Meritorious, top 8%</span></li>
+              <li><b data-zh="哈佛国际经济学论文竞赛 HIEEC">Harvard International Economics Essay Contest</b><span>Highly Commended</span></li>
+            </ul>
+          </div>
+        </section>
+        <section class="works" id="works" aria-labelledby="works-heading">
+          <header class="works-head">
+            <h2 id="works-heading" data-zh="博客">Blogs</h2>
+            <p data-zh="从公司出发，理解资本与市场。">Looking closely at companies, capital and the decisions between them.</p>
+          </header>
+          <article class="work work--blind" data-material="blind">
+            <div class="work-stage">
+              <img class="work-still" src="assets/circle-a.webp" alt="" loading="lazy" decoding="async">
+              <div class="work-text">
+                <p class="work-topic" data-zh="01 / Circle · 数字美元">01 / Circle · Digital dollars</p>
+                <h3 class="work-title"><a href="circle-stablecoin.html" data-zh="稳定币卖的是&#8203;数字美元，还是&#8203;美元的利息？">Circle: digital dollars, real distribution costs.</a></h3>
+                <p class="work-fact" data-zh="70,100 粒墨点，每粒 1 万美元，合起来是一个季度的 7.01 亿收入。其中 4.12 亿付给分销、交易等成本，剩下的还没扣运营费用和税。">70,100 dots of ink at $10,000 each make a $701m quarter. $412m leaves for distribution, transaction and other costs. What stays is before operating expenses and tax.</p>
+                <a class="work-link" href="circle-stablecoin.html" tabindex="-1" aria-hidden="true" data-zh="阅读全文">Read more</a>
+              </div>
+            </div>
+          </article>
+          <article class="work work--silicon" data-material="silicon">
+            <div class="work-stage">
+              <img class="work-still" src="assets/nvidia-a.webp" alt="" loading="lazy" decoding="async">
+              <div class="work-text">
+                <p class="work-topic" data-zh="02 / NVIDIA · AI 资本周期">02 / NVIDIA · The AI capital cycle</p>
+                <h3 class="work-title"><a href="nvidia-ai-economics.html" data-zh="NVIDIA：所有人都在&#8203;买算力，最后谁&#8203;把钱赚回来？">NVIDIA: everyone is buying compute. Who earns it back?</a></h3>
+                <p class="work-fact" data-zh="96 颗芯片，每颗代表 10 亿美元季度收入。亮的 89 颗来自数据中心。">96 dies, each standing for $1bn of quarterly revenue. The 89 that catch the light are Data Center.</p>
+                <a class="work-link" href="nvidia-ai-economics.html" tabindex="-1" aria-hidden="true" data-zh="阅读全文">Read more</a>
+              </div>
+            </div>
+          </article>
+          <article class="work work--vinyl" data-material="vinyl">
+            <div class="work-stage">
+              <img class="work-still" src="assets/pop-mart.webp" alt="" loading="lazy" decoding="async">
+              <div class="work-text">
+                <p class="work-topic" data-zh="03 / 泡泡玛特 · 消费与 IP">03 / Pop Mart · Consumer &amp; IP</p>
+                <h3 class="work-title"><a href="pop-mart.html" data-zh="泡泡玛特的下一幕：稀缺热度之后">Pop Mart’s next act: beyond the scarcity premium</a></h3>
+                <p class="work-fact" data-zh="每颗球是一天的存货。2025 年全年 123 天，2026 年上半年 201 天，多出来的是红球。">One ball for each day of inventory: 123 days in 2025, 201 in the first half of 2026. The extra days are red.</p>
+                <a class="work-link" href="pop-mart.html" tabindex="-1" aria-hidden="true" data-zh="阅读全文">Read more</a>
+              </div>
+            </div>
+          </article>
+          <article class="work work--silk" data-material="silk">
+            <div class="work-stage">
+              <img class="work-still" src="assets/prada-a.webp" alt="" loading="lazy" decoding="async">
+              <p class="work-figure" aria-hidden="true">+4%</p>
+              <div class="work-text">
+                <p class="work-topic" data-zh="04 / Prada × Versace · 并购与品牌">04 / Prada × Versace · M&amp;A &amp; brand capital</p>
+                <h3 class="work-title"><a href="prada-versace.html" data-zh="Prada × Versace：品牌可以&#8203;买下来，年轻人的&#8203;认同呢？">Prada × Versace: you can buy a brand, not a generation.</a></h3>
+                <p class="work-fact" data-zh="2026 年前九个月，集团收入按固定汇率增长 15%。不算 Versace，有机增长 4%。">Group revenue grew 15% at constant exchange rates in the first nine months of 2026. Without Versace, organic growth was 4%.</p>
+                <a class="work-link" href="prada-versace.html" tabindex="-1" aria-hidden="true" data-zh="阅读全文">Read more</a>
+              </div>
+            </div>
+          </article>
+          <article class="work work--glass" data-material="glass">
+            <div class="work-stage">
+              <img class="work-still" src="assets/mixue-store.webp" alt="" loading="lazy" decoding="async">
+              <div class="work-text">
+                <p class="work-topic" data-zh="05 / 蜜雪冰城 · 公司研究">05 / Mixue · Company research</p>
+                <h3 class="work-title"><a href="mixue-ipo.html" data-zh="蜜雪冰城：开店之后，增长靠什么">Mixue: growth beyond the store count</a></h3>
+                <p class="work-fact" data-zh="2026 年上半年，97.3% 的收入来自商品和设备销售，买家是加盟商。">In the first half of 2026, 97.3% of revenue came from selling goods and equipment. The buyers are franchisees.</p>
+                <a class="work-link" href="mixue-ipo.html" tabindex="-1" aria-hidden="true" data-zh="阅读全文">Read more</a>
+              </div>
+            </div>
+          </article>
+          <article class="work work--fire" data-material="fire">
+            <div class="work-stage">
+              <img class="work-still" src="assets/daves-hot-chicken.webp" alt="" loading="lazy" decoding="async">
+              <p class="work-figure" aria-hidden="true">1,500+</p>
+              <div class="work-text">
+                <p class="work-topic" data-zh="06 / Roark × Dave’s · 私募股权">06 / Roark × Dave’s · Private equity</p>
+                <h3 class="work-title"><a href="daves-hot-chicken.html" data-zh="Roark 与 Dave’s：买下排队现象&#8203;背后的体系">Roark × Dave’s: the system behind the queue</a></h3>
+                <p class="work-fact" data-zh="公司称已售出 1,500 多个加盟点的开店权。1,500 点火星，每一点是一张许可，还不是一家店。">The company says it has sold rights for more than 1,500 locations. Each of the 1,500 embers is a permission, not yet a restaurant.</p>
+                <a class="work-link" href="daves-hot-chicken.html" tabindex="-1" aria-hidden="true" data-zh="阅读全文">Read more</a>
+              </div>
+            </div>
+          </article>
+        </section>
+        <hr class="section-line">
+        <div class="section-marquee" aria-hidden="true"><span data-zh="关于 LiNomics * 关于 LiNomics * 关于 LiNomics * 关于 LiNomics * ">About LiNomics * About LiNomics * About LiNomics * About LiNomics * </span></div>
+        <section class="about-section" id="journal" aria-labelledby="journal-heading">
+          <h2 class="sr-only" id="journal-heading" data-zh="关于 LiNomics">About LiNomics</h2>
+          <div class="about-content">
+            <ul class="about-list">
+              <li data-zh="LiNomics 是我的个人博客，关注塑造商业世界的公司、资本决策与市场变化。">LiNomics is an independent blog about the companies, capital decisions and market shifts that shape business.</li>
+              <li data-zh="每篇文章从事件本身出发，分析背后的商业逻辑，追问接下来真正值得关注的问题。">Each blog separates what happened, the economics beneath it and the question that matters next.</li>
+              <li data-zh="通过公司分析、交易与市场事件，我在这里记录自己的学习与思考。">It is a public record of learning through company analysis, transactions and market events.</li>
+            </ul>
+            <a class="about-link" href="blogs.html" data-zh="阅读最新博客">Explore the latest blogs</a>
+          </div>
+          <figure class="about-art"><img class="about-photo" src="assets/river-mouth.webp" alt="Branching waterways and pale sediment in Iceland photographed by Artūras Kokorevas" data-zh-alt="Artūras Kokorevas 实拍的冰岛分汊水系与浅色沉积地貌" loading="lazy" decoding="async"><figcaption class="about-credit" data-zh="冰岛，入海口 / 摄影 Artūras Kokorevas">River mouth, Iceland / Artūras Kokorevas</figcaption></figure>
+        </section>
+      </main>
+      <div class="close">
+        <div class="close-stage">
+          <picture><source media="(max-aspect-ratio: 9/10)" srcset="assets/close-still-tall.webp?v=1"><img class="close-photo" src="assets/close-still.webp?v=1" alt="" loading="lazy" decoding="async"></picture>
+          <section class="close-words" aria-labelledby="close-heading">
+            <h2 class="close-title" id="close-heading" data-zh="收盘。">Market close.</h2>
+            <p class="close-line" data-zh="天边这条线，是你刚才这一趟。往下读是涨，往回翻是跌。">The line on the horizon is your visit. Reading on is a gain, turning back a loss.</p>
+            <p class="close-facts"></p>
+            <button class="close-again" type="button" data-zh="再看一次日出">See the sun come up again</button>
+            <button class="close-again close-top" type="button" data-zh="回到开头">Back to the beginning</button>
+          </section>
+      <footer class="site-footer">
+            <div><span class="footer-label">LiNomics</span><p class="footer-note" data-zh="关于公司、资本与市场的思考。">Company, capital and market blogs.</p></div>
+            <div class="footer-right"><span class="footer-label" data-zh="© 2026 / 李威然">© 2026 / Weiran Li</span></div>
+          </footer>
+        </div>
+      </div>
+    </div>
+    <script src="materials/core.js?v=6"></script>
+    <script src="materials/essays.js?v=2"></script>
+    <script src="materials/earth.js?v=6"></script>
+    <script src="day.js?v=4"></script>
+    <script src="materials/sign.js?v=5"></script>
+    <script src="materials/flight.js?v=30"></script>
+    <script src="materials/honours.js?v=4"></script>
+    <script src="mark.js?v=7"></script>
+    <script src="script.js?v=3"></script>
+    <script src="materials/silicon.js?v=4"></script>
+    <script src="materials/vinyl.js?v=6"></script>
+    <script src="materials/note-points.js?v=3"></script>
+    <script src="materials/blind.js?v=5"></script>
+    <script src="materials/silk.js?v=4"></script>
+    <script src="materials/glass.js?v=4"></script>
+    <script src="materials/fire.js?v=4"></script>
+  </body>
+</html>

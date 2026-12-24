@@ -1,0 +1,99 @@
+/* The first screen: from space down to a night flight over three cities. The canvas is fixed
+   behind the words; scrolling is the morning. The introduction below is untouched. */
+.site-header { position: relative; z-index: 4; }
+.night { --below: 46svh; color: #eceae4; height: calc(100svh - 9.6rem + var(--below)); position: relative; }
+.night::before { background: radial-gradient(120% 60% at 50% 40%, #2a1d14, #0a0d16 62%, #05070d); content: ""; height: calc(100svh + 1.6rem); left: calc(50% - 50vw); position: absolute; top: -9.6rem; width: 100vw; z-index: 1; }
+.night-ready .night::before { visibility: hidden; }
+.night-canvas { height: 100%; inset: 0; pointer-events: none; position: fixed; width: 100%; z-index: 2; }
+.night-photo { display: none; }
+.night-still .night { --below: 0svh; }
+.night-still .night-photo { display: block; height: calc(100svh + 1.6rem); left: calc(50% - 50vw); max-width: none; object-fit: cover; object-position: 50% 40%; position: absolute; top: -9.6rem; width: 100vw; z-index: 1; }
+
+.night-words { bottom: calc(var(--below) + 5.5svh); left: 0; max-width: min(38rem, 60%); opacity: 1; position: absolute; z-index: 3; }
+.night-line { opacity: clamp(0, 1 - var(--night, 0) * 1.6, 1); }
+.night-name { color: #eceae4; font-family: var(--display); font-size: clamp(3.3rem, 6.6vw, 6.8rem); letter-spacing: -.02em; line-height: 1.05; margin: 0 0 1.3rem -.04em; white-space: nowrap; width: max-content; }
+html[lang="zh-CN"] .night-name { letter-spacing: .02em; }
+.night-line { font-family: var(--display); font-size: clamp(1.4rem, 1.95vw, 2.05rem); letter-spacing: -.025em; line-height: 1.2; margin: 0; text-wrap: balance; }
+html[lang="zh-CN"] .night-line { letter-spacing: 0; line-height: 1.5; max-width: 15.5em; word-break: keep-all; }
+
+/* Pointing at a candle reads out the sentence it is made of; a click opens the essay. */
+.night-read { color: #fff1dc; font-family: var(--serif); font-size: 1.02rem; left: 0; line-height: 1.5; max-width: min(23rem, 78vw); opacity: 0; padding: .2rem 0 .9rem .9rem; pointer-events: none; position: absolute; text-decoration: none; text-shadow: 0 0 1.2rem #03070f, 0 0 .5rem #03070f; top: 0; transition: opacity .25s; width: max-content; z-index: 3; }
+.night-read::before { background: linear-gradient(#ffd9a0, rgba(255,217,160,.2)); bottom: 0; content: ""; left: 0; position: absolute; top: .3rem; width: 1px; }
+.night-read.is-open { opacity: 1; }
+.night-read cite { color: #ffd9a0; display: block; font-family: var(--mono); font-size: .7rem; font-style: normal; line-height: 1.5; margin-top: .35rem; }
+
+/* The sign of the blog: two words cut into bars, so that a chart can turn into them (sign.js), and the line under them. */
+.night-sign { bottom: calc(var(--below) + 5.5svh); color: #fff6e8; position: absolute; right: 0; text-decoration: none; white-space: nowrap; z-index: 3; }
+.sign-word { display: block; }
+.night-sign::before { background: radial-gradient(farthest-side, rgba(4,7,14,.88), rgba(4,7,14,.70) 40%, rgba(4,7,14,.30) 72%, transparent); content: ""; inset: -9rem -2.4rem -8rem -14rem; opacity: clamp(0, 1 - var(--night, 0) * 5, 1); position: absolute; z-index: -1; }
+.sign-word { font-family: var(--display); font-size: clamp(2.5rem, 3.4vw, 3.4rem); letter-spacing: 0; line-height: 1.1; }
+html[lang="zh-CN"] .sign-word { font-family: "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", serif; font-size: clamp(3.2rem, 5.2vw, 5.2rem); font-weight: 700; }
+.night-ready .sign-word { color: transparent; }
+.night-sign:focus-visible { outline: 1px solid currentColor; outline-offset: 10px; }
+.sign-canvas { height: 100svh; left: calc(50% - 50vw); opacity: 0; pointer-events: none; position: absolute; top: -9.6rem; transition: opacity .4s; width: 100vw; z-index: 3; }
+.sign-canvas.is-on { opacity: clamp(0, 1 - var(--night, 0) * 1.6, 1); }
+.night-ready .night-sign { opacity: 0; pointer-events: none; transition: opacity .5s; }
+.night-ready .night-sign.is-on { opacity: clamp(0, 1 - var(--night, 0) * 1.6, 1); pointer-events: auto; transition: opacity .9s .15s; }
+
+/* The way down: a plumb line to the edge of the screen, and the word the four dots of 然 make on it. */
+@property --dot-0 { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --dot-1 { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --dot-2 { syntax: "<number>"; inherits: false; initial-value: 1; }
+@property --dot-3 { syntax: "<number>"; inherits: false; initial-value: 1; }
+.night-live .night-name { cursor: pointer; }
+.night-down { bottom: calc(var(--below) - 1.1rem); color: #fff6e8; left: 50%; padding: 0 1.4rem; position: absolute; text-align: center; text-decoration: none; transform: translateX(-50%); z-index: 3; }
+.down-word i { display: block; font-family: var(--serif); font-size: 1.12rem; font-style: normal; line-height: 1.35; text-shadow: 0 0 .8rem rgba(3,7,15,.9); }
+html[lang="zh-CN"] .down-word i { font-size: 1.5rem; line-height: 1.32; }
+.night-down.is-empty i { opacity: 0; }
+.down-line { background: linear-gradient(rgba(255,217,160,.25), rgba(255,217,160,.7)); display: block; height: 6.5svh; margin: .7rem auto 0; overflow: hidden; position: relative; width: 1px; }
+.down-line::after { animation: down-run 2.2s cubic-bezier(.5,0,.8,.6) infinite; background: linear-gradient(transparent, #fff6e8); content: ""; height: 60%; left: 0; position: absolute; top: 0; width: 1px; }
+@keyframes down-run { from { transform: translateY(-110%); } to { transform: translateY(190%); } }
+.night-down:hover .down-line { background: #ffd9a0; }
+.night-down:focus-visible { outline: 1px solid currentColor; outline-offset: 4px; }
+.night-ready .night-down { opacity: 0; pointer-events: none; transition: opacity .5s; }
+.night-ready .night-down.is-on { opacity: clamp(0, 1 - var(--night, 0) * 1.6, 1); pointer-events: auto; transition: opacity .9s .15s; }
+.night-drop { pointer-events: none; position: absolute; transform-origin: 50% 50%; will-change: transform; z-index: 3; }
+.night-drop canvas { display: block; filter: drop-shadow(0 0 .35rem #ffc978) drop-shadow(0 0 1rem rgba(255,180,90,.8)); height: 100%; width: 100%; }
+/* Always in the middle. Without room between the two columns it lies along the foot, and both step up. */
+@media (max-width: 1240px), (max-height: 480px) {
+  .night { --foot: 5.4rem; }
+  .night-words, .night-sign { bottom: calc(var(--below) + var(--foot)); }
+  .night-down { bottom: var(--below); padding: .3rem 0 0; white-space: nowrap; }
+  .down-word { display: inline-flex; gap: .3em; }
+  html[lang="zh-CN"] .down-word { gap: .1rem; }
+  .down-word i { font-size: 1.05rem; line-height: 1.3; }
+  html[lang="zh-CN"] .down-word i { font-size: 1.36rem; line-height: 1.3; }
+  .down-line { height: 1.7rem; margin-top: .4rem; }
+}
+@media (min-width: 861px) and (max-width: 1240px) { .night-words { max-width: 50%; } }
+
+/* The words come when the camera has arrived. */
+.night-landed .night-line { animation: night-words 1.5s cubic-bezier(.16,.8,.2,1) .5s backwards; }
+@keyframes night-words { from { opacity: 0; transform: translateY(1.2rem); } }
+.night-ready:not(.night-landed) .night-words > * { opacity: 0; }
+
+/* The header is light while it lies over the night. */
+.site-header :is(.brand, .brand-title, .brand-subtitle, .primary-nav a, .language-toggle, .menu-button) { transition: color .4s, border-color .4s, background-color .4s; }
+:is(.night-live, .night-still) .site-header, :is(.night-live, .night-still) .site-header :is(.brand, .primary-nav a, .language-toggle) { color: #eceae4; }
+:is(.night-live, .night-still) .site-header .primary-nav a:last-child { background: transparent; box-shadow: inset 0 0 0 1px rgba(236,234,228,.45); }
+:is(.night-live, .night-still) .site-header .language-toggle { border-color: rgba(236,234,228,.6); }
+:is(.night-live, .night-still) .site-header .menu-button span { background: #eceae4; }
+
+@media (max-width: 740px), (max-aspect-ratio: 9/10) { .night-words { max-width: 34rem; } }
+/* Where there is no room beside the words, it stands below them. */
+@media (max-width: 860px) and (min-height: 481px) {
+  .night { --foot: 6.6rem; --tale: 4.9rem; }
+  .night-words { bottom: calc(var(--below) + var(--foot) + var(--tale)); }
+  .night-sign { bottom: calc(var(--below) + var(--foot)); left: 0; right: auto; }
+  html[lang="zh-CN"] .sign-word { font-size: 2.6rem; }
+  html[lang="en"] .sign-word { font-size: 2.1rem; }
+  .night-sign::before { inset: -2rem -1rem -2rem -1rem; }
+}
+@media (max-width: 740px) {
+  .night { height: calc(100svh - 6rem + var(--below)); }
+  .night::before, .night-still .night-photo, .sign-canvas { top: -6rem; }
+  .night-line { font-size: clamp(1.4rem, 6.2vw, 1.9rem); }
+}
+@media (max-height: 480px) { .night-words { max-width: 45%; } html[lang] .sign-word { font-size: 2.3rem; } html[lang="en"] .sign-word { font-size: 1.9rem; } .night-sign::before { inset: -3rem -2rem -3rem -4rem; } html[lang] .down-word i { font-size: 1.02rem; line-height: 1.25; } .down-line { height: .7rem; margin-top: .2rem; } .night { --foot: 2.7rem; } .night-name { font-size: 3rem; margin-bottom: .5rem; } .night-line { font-size: 1.1rem; } }
+@media (prefers-reduced-motion: reduce) { .sign-canvas { display: none; } .night-ready .sign-word { color: inherit; } .down-line::after { animation: none; } .night { --below: 0svh; }  .night-canvas { height: 100svh; left: calc(50% - 50vw); position: absolute; top: -9.6rem; width: 100vw; } }
+@media (prefers-reduced-motion: reduce) and (max-width: 740px) { .night-canvas { top: -6rem; } }

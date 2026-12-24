@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <style>@view-transition { navigation: auto; } @media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }</style>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="NVIDIA’s revenue is not its customers’ return on capital. A closer look at utilisation, economic depreciation and who ultimately pays for the AI buildout." data-zh-content="英伟达的收入，不等于客户的资本回报。重新拆解 AI 建设潮中的利用率、经济折旧与最终付费方。">
+    <title data-zh="NVIDIA：所有人都在买算力，最后谁把钱赚回来？ — LiNomics">NVIDIA: Everyone Is Buying Compute. Who Earns It Back? — LiNomics</title>
+    <link rel="icon" href="favicon.ico?v=1" sizes="32x32">
+    <link rel="icon" href="icon.svg?v=1" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600&amp;family=Marcellus+SC&amp;family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&amp;display=swap" media="print" onload="this.media='all';requestAnimationFrame(()=>requestAnimationFrame(()=>document.fonts.ready.then(()=>dispatchEvent(new Event('resize')))))">
+    <link rel="stylesheet" href="styles.css?v=5">
+    <link rel="stylesheet" href="editions.css">
+    <link rel="stylesheet" href="responsive.css">
+    <link rel="stylesheet" href="river.css?v=5">
+    <link rel="stylesheet" href="mark.css?v=8">
+  </head>
+  <body>
+    <script src="edition-loader.js?v=3"></script>
+    <a class="skip-link" href="#article" data-zh="跳转至正文">Skip to article</a>
+    <div class="mobile-nav" id="mobile-nav" data-open="false" aria-label="Mobile navigation" data-zh-label="移动端导航">
+      <button type="button" id="close-menu" data-zh="关闭">Close</button>
+      <a href="index.html" data-zh="首页">Home</a>
+      <a href="index.html#author" data-zh="关于我">About</a>
+      <a href="blogs.html" data-zh="博客">Blogs</a>
+    </div>
+    <div class="site-shell">
+      <header class="site-header">
+        <a class="brand" href="index.html" aria-label="LiNomics homepage" data-zh-label="LiNomics 首页">
+          <span class="brand-title">LiNomics</span>
+          <span class="brand-subtitle" data-zh="关于公司、资本与市场的思考">Company, Capital &amp; Market Blogs</span>
+        </a>
+        <div class="header-tools">
+          <nav class="primary-nav" aria-label="Primary navigation" data-zh-label="主导航">
+            <a href="index.html" data-zh="首页">Home</a>
+            <a href="index.html#author" data-zh="关于我">About</a>
+            <a href="blogs.html" data-zh="博客">Blogs</a>
+          </nav>
+          <button class="menu-button" type="button" id="open-menu" aria-expanded="false" aria-controls="mobile-nav" aria-label="Open menu" data-zh-label="打开菜单"><span></span><span></span><span></span></button>
+          <button class="language-toggle" type="button" id="language-toggle" aria-label="Switch to Chinese" aria-pressed="false" lang="zh-CN">中文</button>
+        </div>
+      </header>
+      <hr class="section-line">
+      <main class="article-shell" id="article">
+        <article>
+          <header class="article-header">
+            <div class="article-topline"><span class="article-label" data-zh="公司研究 / AI 资本周期">Company research / The AI capital cycle</span><time class="article-date" datetime="2026-10-24" data-zh="2026 年 10 月 24 日">24 October 2026</time></div>
+            <h1 class="article-title" data-zh="NVIDIA：所有人都在买算力，最后谁把钱赚回来？">NVIDIA: everyone is buying compute. Who earns it back?</h1>
+            <p class="article-deck" data-zh="我不怀疑算力有用。我更关心，从购买芯片到客户真正付费，中间每一层能留下多少现金。">I do not doubt that compute is useful. I want to know how much cash survives each step between buying the chip and delivering something a customer will pay for.</p>
+          </header>
+<figure class="article-cover" data-cover="nvidia"><img src="assets/nvidia-a.webp" alt="An exposed NVIDIA TU104 graphics-processor die, photographed at an angle against black, showing fine blue-green silicon structures." data-zh-alt="黑色背景上倾斜拍摄的英伟达 TU104 裸晶，细密的硅片结构呈现自然蓝绿色反光。" style="object-position:50% 50%"><figcaption class="article-caption"><span data-zh="英伟达 TU104 硅片，历史显微摄影。摄影：FritzchensFritz／CC0。以此呈现半导体材质，并非当前 Blackwell 芯片。 展示时裁切及调色。">NVIDIA TU104 silicon, an archival macro photograph. Photograph: FritzchensFritz / CC0. Shown as a semiconductor material study, not as a current Blackwell chip. Cropped and colour-adjusted for display.</span> <a href="https://www.flickr.com/photos/130561288@N04/50914918427/" target="_blank" rel="noopener noreferrer">Photo source</a> · <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0 1.0 Universal ↗</a></figcaption></figure>
+          <div class="article-body">
+            <p class="article-context" data-zh="李威然 · 分析资料截至 2026 年 10 月 24 日。以下讨论商业模式与资本回报，不对股票价格作出预测。">Weiran Li · Analysis as of 24 October 2026. This examines business economics and capital returns, not a forecast of the share price.</p>
+            <aside class="article-summary">
+              <h2 data-zh="我的核心判断">My central view</h2>
+              <p data-zh="AI 可以深刻改变经济，同时让部分出资者赚不到好回报。这两件事并不冲突。英伟达的收入证明客户愿意投入；要证明整条链条的价值，还得看下游现金流能否覆盖资本成本，以及设备被新一代产品超越的速度。">AI can change the economy profoundly while disappointing some of the people financing it. Those outcomes are compatible. NVIDIA’s revenue demonstrates willingness to invest; the wider value chain still has to prove that downstream cash flows cover the cost of capital and the speed of technological replacement.</p>
+            </aside>
+            <dl class="article-facts">
+              <div><dt data-zh="NVIDIA 2027 财年第二季度收入">NVIDIA Q2 FY2027 revenue</dt><dd><span class="fact-figure" data-zh="962.21 亿美元">$96.221bn</span><span class="fact-note" data-zh="截至 2026 年 7 月 26 日的季度">quarter ended 26 July 2026</span> <a href="#source-1" aria-label="Source 1">[1]</a></dd></div>
+              <div><dt data-zh="NVIDIA 同季度 GAAP 毛利率">NVIDIA same-quarter GAAP gross margin</dt><dd><span class="fact-figure" data-zh="75.0%">75.0%</span><span class="fact-note" data-zh="不是客户的投资回报率">not customers’ investment return</span> <a href="#source-1" aria-label="Source 1">[1]</a></dd></div>
+              <div><dt data-zh="Microsoft 2026 财年第四季度资本开支">Microsoft Q4 FY2026 capital expenditures</dt><dd><span class="fact-figure" data-zh="410 亿美元">$41bn</span><span class="fact-note" data-zh="含融资租赁，非全部用于 AI">includes finance leases; not all AI</span> <a href="#source-2" aria-label="Source 2">[2]</a></dd></div>
+            </dl>
+            <h2 data-zh="一方的收入，是另一方的资本开支。">One company’s revenue is another company’s capex.</h2>
+            <p><span data-zh="英伟达在 8 月公布的季度业绩中，数据中心收入达到 890 亿美元。这是极强的商业成绩，但回答的是供应商卖出了多少，而不是买家赚回了多少。毛利率可以描述英伟达的议价能力；它无法直接告诉我，一座使用这些设备的机房能否获得足够回报。">NVIDIA reported $89.0 billion of Data Center revenue in its August quarterly release. That is a formidable commercial result. It answers how much the supplier sold, not how much the buyer earned back. Gross margin can reveal the supplier’s pricing power; it cannot establish the investment return of the facility using its equipment.</span> <a href="#source-1" aria-label="Source 1">[1]</a></p>
+            <p data-zh="我会把这条链条画到最终付费者为止：芯片供应商、云服务商、模型公司、应用，再到消费者或企业。同一笔钱在几家公司之间流转，并不会自动产生几倍经济价值。我的起点是链条外部新增的收入或节约的成本，再追问各层能够留下多少。">I would trace the chain all the way to the final payer: chip supplier, cloud provider, model company, application, then consumer or enterprise. Money passing through several businesses does not automatically create several times the economic value. I start with additional revenue or costs saved outside that chain, then ask what each intermediary can retain.</p>
+            <h2 data-zh="利用率很重要，但还少了一半。">Utilisation is only half the equation.</h2>
+            <p data-zh="一块忙碌的 GPU，不一定是一块赚钱的 GPU。如果使用率来自低价试用、内部研发或折价合同，设备可以满载，资本回报却很弱。我真正想衡量的，是单位有效工作量实现的收入，扣除电力、冷却、网络、运维以及持续替换设备的成本。技术指标与现金指标之间，不能直接画等号。">A busy GPU is not necessarily a profitable GPU. Discounted trials, internal research or underpriced contracts can keep equipment occupied without earning an attractive return. I want realised revenue per unit of useful work, after power, cooling, networking, operations and eventual replacement. A technical activity metric is not a cash-return metric.</p>
+            <p data-zh="更便宜的推理也不能单独证明利好或利空。它可能释放新需求，也可能把效率收益主要让给客户。决定结果的是价格下降后，付费需求增长多快、客户有多容易切换，以及新增业务需要多少新增资本。我会更关注完成一次有价值任务的成本，而不是生成了多少 token。">Cheaper inference is not automatically bullish or bearish. It may unlock new demand, or transfer efficiency gains mainly to customers. The outcome depends on paid-demand growth, switching costs and the capital needed to serve that demand. I would focus on the cost of completing a valuable task, rather than celebrating a larger token count.</p>
+            <p data-zh="具体建模时，我会把可用算力、真正付费的利用率与实际收费价格分开，再扣除现金运营成本、税费与替换设备投入。空闲设备和薄利满载，都可能拉低回报。账上的净营业利润相对于投入资本，是一个观察角度；完整设备周期的现金回收，则能补上爬坡期与重置成本。两张表都应该过关。">In a model, I would separate available capacity, genuinely paid utilisation and realised pricing, then deduct cash operating costs, taxes and replacement spending. Idle machines and low-margin full occupancy can both destroy returns. After-tax operating profit relative to invested capital offers one lens; cash recovery over an equipment cohort’s life captures ramp-up and replacement. I want the project to survive both tests.</p>
+            <blockquote class="article-pull" data-zh="芯片可以先卖出去；整条价值链的回报，要更晚才能证明。">The chip can be sold today. The value chain earns its return later.</blockquote>
+            <h2 data-zh="折旧有两只钟。">Depreciation runs on two clocks.</h2>
+            <p><span data-zh="Microsoft 的 2026 年报将服务器与网络设备的一般预计使用年限列为两至六年。这是会计估计，不是每一块 AI 芯片都能按原有价格赚钱的保证。它给我的启发，是把机器仍然能运转，与机器仍然值得持有分开看。">Microsoft’s 2026 annual report lists estimated useful lives of two to six years for servers and network equipment. That accounting range does not guarantee that every AI accelerator can earn its original rental price throughout its life. It makes me separate a machine that still functions from an asset that still earns an adequate return.</span> <a href="#source-3" aria-label="Source 3">[3]</a></p>
+            <p data-zh="经济折旧可能更快，也可能更慢。更高效的新硬件可能压低旧设备的价格；旧设备也可能转去承接要求较低的推理任务。我的模型会单独测试租金下降、有效使用年限和残值，而不是只把账面折旧加回现金流，再假设设备更新不需要钱。">Economic depreciation could be faster—or slower. More efficient hardware may compress older equipment’s rental rates; older machines may also remain valuable for less demanding inference. I would stress-test rental-price declines, productive life and residual value separately. Adding accounting depreciation back to cash flow does not make replacement expenditure disappear.</p>
+            <p data-zh="这也会改变我如何阅读长期合同。合同可以降低需求不确定性，却仍需核实客户的信用、实际回款时间与服务成本。合同总额、确认收入与收到现金，是三个不同的阶段。我不会因为看到一份很大的订单，就跳过它最终能否覆盖设备、电力与融资成本这个问题。">This changes how I read a long-term contract, too. Contracted demand can reduce uncertainty, but I still need to understand the customer’s credit, collection timing and cost to serve. A signed commitment, recognised revenue and collected cash are different stages. A large order does not exempt a project from covering equipment, electricity and financing costs.</p>
+            <h2 data-zh="资本开支不等于需求，电力也不等于利润。">Spending is not demand. Power is not profit.</h2>
+            <p><span data-zh="Microsoft 在 7 月的电话会上，明确区分了 410 亿美元资本开支与 358 亿美元现金购建物业及设备支出；前者包含融资租赁。两项也都不是纯 AI 投资。我不会把不同口径的资本开支简单相加，更不会把上游的每一美元订单，当作最终客户已验证的需求。">In its July call, Microsoft distinguished $41 billion of capital expenditures from $35.8 billion of cash paid for property and equipment; the former includes finance leases. Neither is an AI-only figure. I would not casually add incompatible capex measures—or treat every upstream order as validated demand from an end customer.</span> <a href="#source-2" aria-label="Source 2">[2]</a></p>
+            <p><span data-zh="实体约束同样重要。IEA 在 2025 年的报告中估计，2024 年全球数据中心用电约为 415 太瓦时；这个口径包括所有数据中心，并非仅指 AI。">Physical constraints matter too. The IEA’s 2025 report estimated global data-centre electricity consumption at roughly 415 TWh in 2024: all data centres, not AI alone.</span> <a href="#source-4" aria-label="Source 4">[4]</a> <span data-zh="我的推论是：电力接入可能推迟设备产生收入，也可能让已有通电容量更有价值。但稀缺容量不保证高回报，如果获得它的代价已经过高。">My inference is that grid access can delay monetisation and make existing powered capacity valuable. Scarcity still does not guarantee returns if the price paid to obtain it is excessive.</span></p>
+            <h2 data-zh="最强的反方：先建设，才能发现需求。">The strongest counterargument: capacity creates possibilities.</h2>
+            <p data-zh="我不认为‘下游回报还不清楚’就等于‘整个浪潮是泡沫’。如果每次部署都必须先证明成熟回报，很多新技术根本无法启动。更低成本、更可靠的模型可能打开今天还不存在的工作流；供应商也可能通过软件、网络和系统整合，帮助客户缩短实现价值的时间。这是我认真对待英伟达优势的理由，而不是只盯着一块芯片的规格。">Uncertain downstream returns do not make the entire buildout a bubble. Requiring mature economics before deployment would prevent many technologies from getting started. Cheaper, more reliable models could open workflows that do not exist today. Suppliers may also shorten customers’ time to value through software, networking and system integration. That is a serious reason to examine NVIDIA’s advantages beyond the specifications of an individual chip.</p>
+            <h2 data-zh="我会用什么证据改变判断。">What would change my mind.</h2>
+            <p data-zh="我会更有信心，如果终端客户持续续费，实际付费任务增加，同时价格下降没有吞掉全部效率收益。如果成熟设备批次能在替换前收回投入，也会增强我的判断。相反，如果资本开支持续增长，但利用率主要靠折价维持，或客户回款越来越依赖下一轮融资，我会更谨慎。这些都是观察条件，不是我声称已经发生的事实。">I would become more confident if end customers renew, paid tasks grow and falling prices do not absorb all efficiency gains. Evidence that mature equipment cohorts recover their investment before replacement would matter too. I would become more cautious if capex kept rising while utilisation required discounting, or collections depended increasingly on customers raising another funding round. These are tests, not claims that those conditions already exist.</p>
+            <p class="article-takeaway" data-zh="我最感兴趣的不是猜下一季谁会买最多 GPU，而是找出谁最终拥有可持续的单位经济账。英伟达已经把算力做成了庞大的生意。下一道更难的问题，是下游能否把这些算力变成足够多、有人愿意反复付费的成果。">The question I find most interesting is not who will order the most GPUs next quarter. It is who will own durable unit economics. NVIDIA has made compute an enormous business. The harder next test is whether downstream companies can turn it into enough outcomes that someone will repeatedly pay for.</p>
+            <section class="source-list" aria-labelledby="sources-heading">
+              <h2 id="sources-heading" data-zh="资料来源与口径">Sources &amp; method</h2>
+              <p data-zh="仅使用截至 2026 年 10 月 24 日已公开的资料。NVIDIA 的财年与自然年不同；2027 财年第二季度截至 2026 年 7 月 26 日。Microsoft 资本开支包含融资租赁及非 AI 资产。未使用未披露的 GPU 利用率、租金或客户回报率；压力测试与因果判断是我的分析。">Only information public by 24 October 2026 is used. NVIDIA’s fiscal calendar differs from the calendar year; Q2 FY2027 ended 26 July 2026. Microsoft capex includes finance leases and non-AI assets. I assume no undisclosed GPU utilisation, rental rates or customer returns; the stress tests and causal judgments are my analysis.</p>
+              <ul>
+                <li id="source-1"><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2027/" target="_blank" rel="noopener noreferrer" data-zh="[1] NVIDIA，2027 财年第二季度财务业绩，2026 年 8 月 26 日；GAAP 汇总及数据中心业绩。">[1] NVIDIA, Second Quarter Fiscal 2027 Financial Results, 26 August 2026; GAAP summary and Data Center results.</a></li>
+                <li id="source-2"><a href="https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q4" target="_blank" rel="noopener noreferrer" data-zh="[2] Microsoft，2026 财年第四季度财报电话会，2026 年 7 月 29 日；Amy Hood 关于资本开支与现金购建设备支出的说明。">[2] Microsoft, FY2026 Fourth Quarter Earnings Call, 29 July 2026; Amy Hood on capital expenditures and cash paid for property and equipment.</a></li>
+                <li id="source-3"><a href="https://www.microsoft.com/investor/reports/ar26/index.html" target="_blank" rel="noopener noreferrer" data-zh="[3] Microsoft《2026 年报》，截至 2026 年 6 月 30 日的财年；附注 1，物业及设备。">[3] Microsoft, Annual Report 2026, fiscal year ended 30 June 2026; Note 1, Property and Equipment.</a></li>
+                <li id="source-4"><a href="https://www.iea.org/reports/energy-and-ai/executive-summary" target="_blank" rel="noopener noreferrer" data-zh="[4] 国际能源署《能源与人工智能》，2025 年 4 月 10 日；执行摘要，2024 年全球数据中心用电估计。">[4] International Energy Agency, Energy and AI, 10 April 2025; executive summary, estimated global data-centre electricity consumption in 2024.</a></li>
+              </ul>
+            </section>
+            <nav class="article-nav" aria-label="Article navigation" data-zh-label="文章导航"><a href="blogs.html" data-zh="← 返回全部博客">← All blogs</a><a href="#article" data-zh="返回顶部 ↑">Back to top ↑</a></nav>
+          </div>
+        </article>
+        <a class="onward" href="pop-mart.html">
+          <span class="onward-label" data-zh="下一篇">Next</span>
+          <span class="onward-title" data-zh="泡泡玛特的下一幕：稀缺热度之后">Pop Mart’s next act: beyond the scarcity premium</span>
+          <span class="onward-view" style="view-transition-name:cover-popmart"><img src="assets/pop-mart.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 10%"></span>
+        </a>
+      </main>
+      <footer class="site-footer">
+        <div><span class="footer-label">LiNomics</span><p class="footer-note" data-zh="独立分析，不构成投资建议。">Independent analysis. Not investment advice.</p></div>
+        <div class="footer-right"><span class="footer-label" data-zh="© 2026 / 李威然">© 2026 / Weiran Li</span></div>
+      </footer>
+    </div>
+    <script src="day.js?v=4"></script>
+    <script src="mark.js?v=7"></script>
+    <script src="script.js?v=3"></script>
+  </body>
+</html>

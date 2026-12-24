@@ -1,0 +1,79 @@
+/* Six essays, six materials. The stage is the page itself: no frames, no cards. */
+.works { --edge: calc(max(0px, (100vw - 1450px) / 2) + 4.1vw); margin-inline: calc(50% - 50vw); position: relative; }
+.works-head { padding: 0 var(--edge); }
+.works-head::before { background: var(--line); content: ""; display: block; height: 1px; }
+.works-head h2 { font-family: var(--display); font-size: clamp(3.4rem, 9.8vw, 8.8rem); font-weight: 400; letter-spacing: -.055em; line-height: 1.12; margin: 2rem 0 0; }
+.works-head p { font-family: var(--serif); font-size: clamp(1.32rem, 1.8vw, 1.75rem); line-height: 1.36; margin: .2rem 0 0; }
+
+.work { position: relative; }
+.work-stage { height: 100vh; height: 100svh; min-height: 560px; overflow: hidden; position: relative; }
+.work--blind { height: 320vh; }
+.work--silk { height: 250vh; }
+.work--fire { height: 290vh; }
+.work--blind .work-stage, .work--silk .work-stage, .work--fire .work-stage { position: sticky; top: 0; }
+.work--vinyl .work-stage { border-bottom: 1px solid var(--line); }
+.work-canvas { display: block; height: 100%; inset: 0; pointer-events: none; position: absolute; width: 100%; z-index: 1; }
+.work--vinyl .work-canvas { -webkit-mask-image: linear-gradient(transparent, #000 16%); mask-image: linear-gradient(transparent, #000 16%); }
+
+/* Without WebGL2 the photograph stands in. */
+.work-still { height: 62%; object-fit: cover; position: absolute; right: var(--edge); top: 12%; width: 50vw; }
+.is-material .work-still { visibility: hidden; }
+.work--blind .work-still { left: 0; right: auto; width: 46vw; }
+.work--glass .work-still { height: 100%; inset: 0; width: 100%; }
+.is-still.work--blind, .is-still.work--silk, .is-still.work--fire { height: auto; }
+.is-still .work-figure, .is-still:not(.work--silk, .work--glass) .work-fact { display: none; }
+.is-still.work--glass .work-stage::after { background: linear-gradient(transparent 30%, rgba(8,12,22,.86) 82%); content: ""; inset: 0; position: absolute; z-index: 1; }
+
+.work-text { left: var(--edge); max-width: 29rem; position: absolute; z-index: 2; }
+.work-topic { font-family: var(--mono); font-size: .74rem; letter-spacing: .02em; line-height: 1.5; margin: 0; }
+.work-title { font-family: var(--display); font-size: clamp(2.1rem, 3.35vw, 3.3rem); font-weight: 400; letter-spacing: -.045em; line-height: 1.02; margin: .95rem 0 0; text-wrap: balance; }
+.work-title a { text-decoration: none; }
+.work-title a:hover { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .12em; }
+.work-fact { font-family: var(--serif); font-size: clamp(1.14rem, 1.42vw, 1.36rem); line-height: 1.4; margin: 1.25rem 0 0; max-width: 25em; text-wrap: pretty; }
+.work-link { display: inline-block; font-family: var(--display); font-size: 1rem; margin-top: 1.5rem; text-decoration-thickness: 1px; text-underline-offset: .3rem; }
+.work-link:hover { text-decoration-thickness: 2px; }
+.work-figure { font-family: var(--display); font-size: min(27vw, 58vh); letter-spacing: -.06em; line-height: .8; margin: 0; position: absolute; white-space: nowrap; z-index: 0; }
+
+.work--silicon .work-text { bottom: 13%; max-width: min(30.5rem, 31vw); }
+.work--vinyl .work-text { max-width: 40rem; top: 13%; }
+/* The paper curtain parts to either side; the words come when the dots have made room for them. */
+.work--blind .work-text { left: 51%; max-width: min(35rem, calc(40vw - max(0px, (100vw - 1450px) / 2))); opacity: var(--told, 1); top: 54%; z-index: 0; }
+.work--silk .work-text { bottom: 11%; z-index: 0; }
+.work--silk .work-figure { left: calc(var(--edge) - .04em); top: 13%; }
+.work--glass { color: #f1ede1; }
+.work--glass .work-text { bottom: 7%; max-width: min(60rem, calc(100vw - 2 * var(--edge))); text-shadow: 0 0 22px rgba(8,12,22,.75), 0 1px 3px rgba(8,12,22,.55); }
+.work--fire .work-text { max-width: min(27rem, 29vw); top: 16%; }
+.work--fire .work-figure { font-size: min(18.4vw, 44vh, 16.5rem); right: var(--edge); top: 50%; transform: translateY(-46%); }
+
+@media (max-width: 900px) { .work--silicon .work-title, .work--fire .work-title { font-size: 1.7rem; } }
+@media (max-width: 740px) {
+  .work-stage { min-height: 600px; }
+  .work .work-title { font-size: clamp(1.5rem, 7.6vw, 2.5rem); }
+  .work .work-still { height: 48%; left: 0; right: 0; top: 6%; width: 100%; }
+  .work--vinyl .work-still { top: 46%; }
+  .work--fire .work-still { top: 44%; }
+  .work--glass .work-still { height: 100%; top: 0; }
+  .work-fact { font-size: 1.1rem; margin-top: .9rem; }
+  .work-link { margin-top: 1rem; }
+  .work-text, .work--silicon .work-text, .work--vinyl .work-text, .work--silk .work-text, .work--glass .work-text, .work--fire .work-text, .work--blind .work-text { left: var(--edge); max-width: none; right: var(--edge); }
+  .work--silicon .work-text { bottom: 5%; }
+  .work--vinyl .work-text { top: 9%; }
+  .work--blind .work-text { bottom: 4%; left: 9vw; right: 8vw; top: auto; }
+  .work--silk .work-text { bottom: 7%; right: 17vw; }
+  .work--silk .work-figure { font-size: 36vw; top: 12%; }
+  .work--fire .work-text { top: 8%; }
+  .work--fire .work-figure { font-size: 25vw; right: auto; left: var(--edge); top: 74%; }
+}
+/* A phone on its side: the stage is taller than the screen, so everything sits a little higher. */
+@media (min-width: 741px) and (max-height: 560px) { .work--blind .work-text { top: 46%; } .work .work-title { font-size: 1.75rem; } }
+/* An upright tablet burns from below, like a phone: words above, number in the fire. */
+@media (min-width: 741px) and (max-aspect-ratio: 19/20) {
+  .work--fire .work-text { max-width: 34rem; top: 9%; }
+  .work .work-title { font-size: 2.3rem; }
+  .work--silicon .work-title { font-size: 1.7rem; }
+  .work--fire .work-figure { font-size: 25vw; left: var(--edge); right: auto; top: 74%; }
+}
+html[lang="zh-CN"] .works-head h2 { letter-spacing: .04em; line-height: 1.2; }
+html[lang="zh-CN"] .works-head p { line-height: 1.75; }
+html[lang="zh-CN"] .work-title { letter-spacing: 0; line-height: 1.28; overflow-wrap: anywhere; word-break: keep-all; }
+html[lang="zh-CN"] .work-fact { line-height: 1.72; }

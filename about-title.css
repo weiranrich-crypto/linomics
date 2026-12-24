@@ -1,0 +1,18 @@
+/* Retain the approved type and native kerning, without a character layer. */
+body[data-about-title] .author-title-stage {
+  font-kerning: normal;
+  font-feature-settings: "kern" 1;
+  letter-spacing: -.028em;
+  word-spacing: .045em;
+}
+body[data-about-title] .author-title-base {
+  perspective: none;
+  white-space: pre;
+}
+body[data-about-title] .author-title-light { display: none; }
+@media (max-width: 600px) {
+  body[data-about-title] .author-title-stage { letter-spacing: -.024em; word-spacing: .06em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-about-title] .author-title-base { animation: none; }
+}

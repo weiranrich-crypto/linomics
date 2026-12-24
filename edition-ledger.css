@@ -1,0 +1,69 @@
+/* C / Etched Flow — engraved paper, precise photo mounts and quiet ink. */
+body[data-edition="ledger"] {
+  background-color: var(--paper);
+  background-image: url("assets/finish-contours.svg"), radial-gradient(ellipse at 8% 0%,rgba(255,255,255,.24),transparent 52%), radial-gradient(ellipse at 100% 65%,rgba(184,179,160,.12),transparent 60%);
+  background-position: center top, left top, right bottom;
+  background-repeat: repeat-y, no-repeat, no-repeat;
+  background-size: max(100vw,1440px) auto, auto, auto;
+}
+body[data-edition="ledger"]::before { opacity: .057; }
+body[data-edition="ledger"] .home-hero { background: radial-gradient(ellipse at 70% 51%,rgba(224,224,219,.83),transparent 37%); }
+body[data-edition="ledger"] .brand-title { text-shadow: 0 1px 0 rgba(255,255,255,.34); }
+body[data-edition="ledger"] .brand-subtitle { color: var(--navy); }
+body[data-edition="ledger"] .section-line { background: linear-gradient(90deg,rgba(37,53,81,.4),rgba(37,53,81,.13) 42%,rgba(37,53,81,.3)); box-shadow: 0 3px 0 rgba(37,53,81,.045); }
+body[data-edition="ledger"] .menu-button span { background: var(--navy); }
+body[data-edition="ledger"] .language-toggle { border-color: rgba(37,53,81,.36); box-shadow: inset 0 0 0 2px rgba(255,255,255,.12); }
+body[data-edition="ledger"] .primary-nav a:last-child { box-shadow: inset 0 0 0 1px rgba(255,255,255,.12), 0 0 0 1px rgba(37,53,81,.2); }
+body[data-edition="ledger"] .pill-link { box-shadow: inset 0 0 0 1px rgba(255,255,255,.16), 0 0 0 3px var(--paper), 0 0 0 4px rgba(37,53,81,.28); }
+body[data-edition="ledger"] .hero-scene,
+body[data-edition="ledger"] .author-portrait,
+body[data-edition="ledger"] .about-art,
+body[data-edition="ledger"] .archive-visual,
+body[data-edition="ledger"] .article-cover img { box-shadow: inset 0 0 0 1px rgba(37,53,81,.4); outline: 3px double rgba(224,224,219,.7); outline-offset: -7px; }
+body[data-edition="ledger"] .hero-scene img,
+body[data-edition="ledger"] .about-photo { filter: saturate(.72) contrast(1.015); }
+body[data-edition="ledger"] .author-portrait img { filter: saturate(.94) contrast(1.015); }
+body[data-edition="ledger"] .scene-caption,
+body[data-edition="ledger"] .archive-visual::after { text-shadow: 0 1px 3px rgba(0,0,0,.64); }
+body[data-edition="ledger"] .author-portrait figcaption { background: rgba(37,53,81,.8); border-color: rgba(224,224,219,.8); box-shadow: 0 0 0 2px rgba(37,53,81,.4); }
+body[data-edition="ledger"] .author-panel { background: linear-gradient(90deg,rgba(224,224,219,.96),rgba(224,224,219,.94) 82%,rgba(224,224,219,0)); }
+body[data-edition="ledger"] .author-details { border-color: rgba(37,53,81,.34); box-shadow: 0 -3px 0 rgba(37,53,81,.055); }
+body[data-edition="ledger"] .author-details .footer-label { color: var(--navy); }
+body[data-edition="ledger"] .section-marquee { text-shadow: 0 1px 0 rgba(255,255,255,.36); }
+body[data-edition="ledger"] .about-content { background: linear-gradient(90deg,rgba(224,224,219,.97),rgba(224,224,219,.92) 86%,rgba(224,224,219,0)); }
+body[data-edition="ledger"] .about-link { text-decoration-color: rgba(37,53,81,.6); }
+body[data-edition="ledger"] .archive-head { background: linear-gradient(90deg,rgba(224,224,219,.94),rgba(224,224,219,.86) 70%,transparent); }
+body[data-edition="ledger"] .archive-topic,
+body[data-edition="ledger"] .archive-meta,
+body[data-edition="ledger"] .article-topline,
+body[data-edition="ledger"] .article-kicker { color: var(--navy); }
+body[data-edition="ledger"] .archive-title { text-shadow: 0 1px 0 rgba(255,255,255,.28); }
+body[data-edition="ledger"] .archive-entry:hover .archive-visual { outline-color: rgba(242,241,234,.9); }
+body[data-edition="ledger"] .article-header { border-color: rgba(37,53,81,.35); background: linear-gradient(90deg,rgba(224,224,219,.94),rgba(224,224,219,.8) 82%,transparent); }
+body[data-edition="ledger"] .article-body { background: linear-gradient(90deg,rgba(224,224,219,.94),rgba(224,224,219,.98) 45%,rgba(224,224,219,.94)); }
+body[data-edition="ledger"] .article-summary { background: rgba(255,255,255,.18); border-color: var(--navy); box-shadow: inset 1px 0 0 rgba(224,224,219,.85), inset 3px 0 0 rgba(37,53,81,.08); }
+body[data-edition="ledger"] .article-facts,
+body[data-edition="ledger"] .article-pull,
+body[data-edition="ledger"] .article-takeaway,
+body[data-edition="ledger"] .source-list,
+body[data-edition="ledger"] .article-nav { border-color: rgba(37,53,81,.3); }
+body[data-edition="ledger"] .article-pull { box-shadow: 0 3px 0 rgba(37,53,81,.04), 0 -3px 0 rgba(37,53,81,.04); }
+body[data-edition="ledger"] .source-list h2 { color: var(--navy); }
+body[data-edition="ledger"] .article-body a { text-decoration-color: rgba(37,53,81,.54); }
+body[data-edition="ledger"] .footer-label { color: var(--navy); }
+@media (max-width: 740px) {
+  body[data-edition="ledger"] { background-position: 38% top, left top, right bottom; background-size: 1100px auto, auto, auto; }
+  body[data-edition="ledger"] .hero-scene,
+  body[data-edition="ledger"] .author-portrait,
+  body[data-edition="ledger"] .about-art,
+  body[data-edition="ledger"] .archive-visual,
+  body[data-edition="ledger"] .article-cover img { outline-offset: -6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-edition="ledger"] .archive-entry,
+  body[data-edition="ledger"] .archive-visual,
+  body[data-edition="ledger"] .hero-scene img,
+  body[data-edition="ledger"] .author-portrait img,
+  body[data-edition="ledger"] .about-photo,
+  body[data-edition="ledger"] .article-cover img { transition: none !important; }
+}

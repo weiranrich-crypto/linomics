@@ -1,0 +1,25 @@
+/* Three honours, standing on the line under the title. Placed over the space to the right
+   of it, so the introduction itself keeps the layout it had. */
+.author-section { position: relative; }
+.honours { position: absolute; right: 0; top: 0; width: min(45%, 680px); }
+html[lang="zh-CN"] .honours { width: min(57%, 860px); }
+.honours .work-stage { bottom: calc(100% - 34px); cursor: grab; height: clamp(240px, 24vw, 390px); left: 0; min-height: 0; overflow: visible; position: absolute; right: 0; }
+.honours.is-still .work-stage { display: none; }
+.honours ul { display: grid; grid-template-columns: repeat(3, 1fr); list-style: none; margin: 0; padding: .85rem 0 0; position: relative; }
+.honours li { font-family: var(--mono); font-size: .74rem; line-height: 1.5; padding: 0 .5rem; text-align: center; text-wrap: balance; }
+html[lang="zh-CN"] .honours li { word-break: keep-all; }
+html[lang="en"] .honours li { font-size: .68rem; }
+.honours b { display: block; font-weight: 500; }
+.honours span { display: block; }
+/* Where the title leaves too little room, they stand in a row of their own below the text. */
+@media (max-width: 900px) {
+  .honours, html[lang="zh-CN"] .honours { grid-column: 1 / -1; position: relative; width: 100%; }
+  .honours .work-stage { bottom: auto; height: clamp(190px, 46vw, 330px); position: relative; }
+  .honours ul { border-top: 1px solid var(--line); margin-top: -34px; }
+  .honours li, html[lang="en"] .honours li { font-size: .68rem; padding: 0 .3rem; }
+}
+@media (min-width: 901px) and (max-width: 1240px) {
+  html[lang="en"] .honours { grid-column: 1 / -1; position: relative; width: 100%; }
+  html[lang="en"] .honours .work-stage { bottom: auto; height: 330px; position: relative; }
+  html[lang="en"] .honours ul { border-top: 1px solid var(--line); margin-top: -34px; }
+}

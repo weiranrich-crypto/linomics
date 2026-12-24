@@ -1,0 +1,103 @@
+@import url('edition-folio.css');
+@import url('edition-gallery.css');
+@import url('edition-ledger.css');
+
+body[data-edition] .primary-nav a:not(:last-child) { background-image: linear-gradient(currentColor,currentColor); background-position: 0 100%; background-repeat: no-repeat; background-size: 0 1px; text-decoration: none; transition: background-size 420ms cubic-bezier(.22,1,.36,1); }
+body[data-edition] .primary-nav a:not(:last-child):hover { background-size: 100% 1px; text-decoration: none; }
+
+/* All three surfaces share the approved third edition's motion grammar.
+   These rules change the reveal, never the page's underlying geometry. */
+body[data-edition] .hero-scene img,
+body[data-edition] .article-cover img {
+  animation: finish-aperture 1800ms cubic-bezier(.18,.8,.2,1) both;
+}
+body[data-edition] .hero-action p {
+  animation: finish-hero-copy 1450ms cubic-bezier(.18,.8,.2,1) 350ms both;
+  backface-visibility: hidden;
+  transform-origin: 50% 100%;
+}
+body[data-edition] .author-title-base { perspective: 900px; }
+body[data-edition] .author-glyph { backface-visibility: hidden; transform-origin: 50% 100%; }
+body[data-edition] .author-intro-motion.is-motion-ready:not(.is-entered) .author-glyph {
+  filter: none;
+  opacity: 0;
+  text-shadow: 0 .07em .12em rgba(37,53,81,.16);
+  transform: translate3d(0,.7em,-.12em) rotateX(75deg);
+}
+body[data-edition] .author-intro-motion.is-entered .author-glyph {
+  animation: finish-soft-type 1400ms cubic-bezier(.18,.8,.2,1) both;
+  animation-delay: calc(var(--glyph-index) * 75ms);
+}
+body[data-edition] .author-intro-motion .author-title-light { animation: none; opacity: 0; }
+body[data-edition] .author-intro-motion.is-motion-ready:not(.is-entered) .author-title-rule {
+  opacity: .2;
+  transform: scaleX(.2);
+}
+body[data-edition] .author-intro-motion.is-entered .author-title-rule {
+  opacity: 1;
+  transform: scaleX(1);
+  transition: transform 1700ms cubic-bezier(.18,.8,.2,1) 180ms, opacity 1000ms ease;
+}
+body[data-edition] .author-intro-motion.is-entered .author-title-rule::after { animation: none; opacity: 0; }
+body[data-edition] .author-intro-motion.is-motion-ready + .author-section .author-portrait {
+  clip-path: inset(10% 0 10% 0);
+  opacity: 1;
+  transform: none;
+  transition: clip-path 1700ms cubic-bezier(.18,.8,.2,1) 120ms;
+}
+body[data-edition] .author-intro-motion.is-entered + .author-section .author-portrait { clip-path: inset(0); }
+body[data-edition] .author-intro-motion.is-motion-ready + .author-section .author-portrait img {
+  transform: none;
+  transition: filter 1100ms ease;
+}
+body[data-edition] .about-art.will-reveal,
+body[data-edition] .archive-entry.will-reveal .archive-visual {
+  clip-path: inset(10% 0 10% 0);
+  transition: clip-path 1700ms cubic-bezier(.18,.8,.2,1);
+}
+body[data-edition] .about-art.will-reveal { opacity: 1; transform: none; }
+body[data-edition] .about-art.will-reveal.is-visible,
+body[data-edition] .archive-entry.will-reveal.is-visible .archive-visual { clip-path: inset(0); }
+body[data-edition] .author-panel.will-reveal,
+body[data-edition] .about-content.will-reveal,
+body[data-edition] .archive-entry.will-reveal {
+  transition: opacity 1000ms ease, transform 1250ms cubic-bezier(.18,.8,.2,1);
+}
+body[data-edition] .finish-line { clip-path: inset(0 100% 0 0); transition: clip-path 1400ms cubic-bezier(.18,.8,.2,1); }
+body[data-edition] .finish-line.is-finished { clip-path: inset(0); }
+
+@keyframes finish-aperture {
+  from { clip-path: inset(10% 0 10% 0); }
+  to { clip-path: inset(0); }
+}
+@keyframes finish-hero-copy {
+  from { opacity: 0; transform: perspective(800px) translateY(8px) rotateX(8deg); }
+  to { opacity: 1; transform: perspective(800px) translateY(0) rotateX(0); }
+}
+@keyframes finish-soft-type {
+  0% { opacity: 0; text-shadow: 0 .07em .12em rgba(37,53,81,.16); transform: translate3d(0,.7em,-.12em) rotateX(75deg); }
+  46% { opacity: 1; text-shadow: 0 .025em .05em rgba(37,53,81,.08); }
+  100% { opacity: 1; text-shadow: none; transform: translate3d(0,0,0) rotateX(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-edition] *, body[data-edition] *::before, body[data-edition] *::after,
+  body[data-edition]::before, body[data-edition]::after { animation: none !important; transition: none !important; }
+  body[data-edition] .hero-scene img,
+  body[data-edition] .hero-action p,
+  body[data-edition] .article-cover img,
+  body[data-edition] .author-intro-motion .author-glyph,
+  body[data-edition] .author-intro-motion.is-entered .author-glyph,
+  body[data-edition] .author-intro-motion.is-motion-ready:not(.is-entered) .author-glyph,
+  body[data-edition] .author-intro-motion .author-title-rule,
+  body[data-edition] .author-intro-motion.is-motion-ready + .author-section .author-portrait,
+  body[data-edition] .author-intro-motion.is-motion-ready + .author-section .author-portrait img,
+  body[data-edition] .about-art.will-reveal,
+  body[data-edition] .archive-entry.will-reveal .archive-visual,
+  body[data-edition] .finish-line {
+    clip-path: none !important;
+    filter: none !important;
+    opacity: 1 !important;
+    text-shadow: none !important;
+    transform: none !important;
+  }
+}
